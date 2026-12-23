@@ -1,0 +1,65 @@
+window.translations ??= {};
+translations.es = {
+    name: 'Spanish',
+    title: 'Quieres ser mi Valentín? 💖',
+    header: 'Quieres ser mi Valentín?',
+    subtitle: 'Algunas historias de amor no aceptan un "no" 🐾',
+    subtitles: [
+        'Algunas historias de amor no aceptan un "no" 🐾',
+        'Esta historia prefiere un dulce "sí" 💕',
+        'Mini cuento romántico, sin "no" ✨',
+        'Aquí los corazones dicen "sí" 💗',
+        'Zona de síes solamente 🥰',
+        'Advertencia: ternura extrema 🧸',
+        'Solo banderas rosas 🩷',
+        'Aquí el "no" está de vacaciones 😄'
+    ],
+    yes: 'Sí 💕',
+    no: 'No 🙈',
+    open: 'Abrir la carta',
+    quiz: [
+        ['¿Cómo tomas el café?', 'Contigo', 'Contigo, pero con hielo', 'El café soy yo'],
+        ['¿Quién roba la manta?', 'Yo', 'También yo', 'El perro, por orden mía'],
+        ['¿Cuál es la cita ideal?', 'Pizza', 'Pizza, pero elegante', 'Verte elegir una película durante 2 horas'],
+        ['¿Cuántos besos son demasiados?', 'Error: número no encontrado', '7.000', 'Ninguno']
+    ],
+    quizDone: 'Ya están los resultados. Tienes una carta 💌',
+    yesMessage: '¡Sí! 🎉💖 ¡Feliz San Valentín! 🥰',
+    fakeYesMessages: [
+        '¡Eh! Ese sí era falso 😤💗',
+        '¡No tan fácil! 😼',
+        'Buen intento, pero no 😤',
+        '¡Te atrapé! Aún no 🙈',
+        'Ups... era un señuelo 😅',
+        'Jeje, muy lento 😌',
+        'Giro: aún no 😏',
+        'Te engañé 😼',
+        'Ese sí era mentira 😤',
+        'Casi... pero no 😛',
+        'Jaja, te pillé 💗',
+        'Intenta otra vez, lindo/a 😇',
+        'El botón no tiene trucos 😼',
+        'Listo/a, pero no basta 😏',
+        'Era un señuelo 😅',
+        '¡Denegado! 😤💔',
+        'Caíste en la trampa 😼',
+        '¡No tan rápido! 😌',
+        'Puedes hacerlo mejor 😘',
+        'Aún no, lo siento 🙈'
+    ],
+    langLabel: 'Spanish',
+    secretMode: '¡Modo secreto desbloqueado! 💘',
+    reset: 'Restablecer',
+    dark: 'Oscuro',
+    light: 'Claro',
+    // Read aloud by screen readers
+    labels: {
+        langSelect: 'Elegir idioma',
+        a11yToggle: 'Ajustes de accesibilidad',
+        fontDown: 'Reducir el tamaño del texto',
+        fontUp: 'Aumentar el tamaño del texto',
+        fontReset: 'Restablecer el tamaño del texto',
+        cbToggle: 'Modo para daltonismo',
+        themeToggle: 'Modo oscuro'
+    }
+};

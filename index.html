@@ -24,29 +24,15 @@
         </symbol>
     </svg>
     <div id="controls">
-        <select id="langSelect" aria-label="Select language">
-            <option value="el">Greek</option>
-            <option value="en">English</option>
-            <option value="fr">French</option>
-            <option value="de">German</option>
-            <option value="es">Spanish</option>
-            <option value="pt">Portuguese</option>
-            <option value="it">Italian</option>
-            <option value="bg">Bulgarian</option>
-            <option value="ro">Romanian</option>
-            <option value="pl">Polish</option>
-            <option value="zh">Chinese</option>
-            <option value="ko">Korean</option>
-            <option value="ja">Japanese</option>
-        </select>
+        <select id="langSelect"></select>
         <button id="a11yToggle" type="button" aria-expanded="false" aria-controls="a11yPanel">A11y</button>
         <div id="a11yPanel" class="a11y-panel" aria-hidden="true">
-            <button id="fontDown" type="button" class="a11y-btn" aria-label="Decrease font size">A-</button>
-            <button id="fontUp" type="button" class="a11y-btn" aria-label="Increase font size">A+</button>
-            <button id="fontReset" type="button" class="a11y-btn" aria-label="Reset font size">Reset</button>
+            <button id="fontDown" type="button" class="a11y-btn">A-</button>
+            <button id="fontUp" type="button" class="a11y-btn">A+</button>
+            <button id="fontReset" type="button" class="a11y-btn"></button>
             <span id="fontPercent" class="a11y-label" aria-live="polite">100%</span>
-            <button id="cbToggle" type="button" class="a11y-btn" aria-pressed="false" aria-label="Toggle colorblind mode">CB</button>
-            <button id="themeToggle" type="button" class="a11y-btn" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+            <button id="cbToggle" type="button" class="a11y-btn" aria-pressed="false">CB</button>
+            <button id="themeToggle" type="button" class="a11y-btn" aria-pressed="false"></button>
         </div>
     </div>
     <div id="quizCard" class="quiz-card">
@@ -75,11 +61,11 @@
     </div>
     <div class="container" inert>
         <div class="emoji-header">🐱 ❤️</div>
-        <h1 tabindex="-1">Will you be my Valentine?</h1>
-        <div class="subtitle">Some love stories don't allow "no" 🐾</div>
+        <h1 tabindex="-1"></h1>
+        <div class="subtitle"></div>
         <div class="buttons">
-            <button id="yesBtn">Yes 💕</button>
-            <button id="noBtn">No 🙈</button>
+            <button id="yesBtn"></button>
+            <button id="noBtn"></button>
         </div>
         <div class="love-meter" aria-hidden="true">
             <div id="loveFill" class="love-meter-fill"></div>
@@ -91,6 +77,19 @@
         <a href="https://github.com/nkalaitzian/Valentine-s-Day-2026" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
 
+    <script src="lang/el.js"></script>
+    <script src="lang/en.js"></script>
+    <script src="lang/fr.js"></script>
+    <script src="lang/de.js"></script>
+    <script src="lang/es.js"></script>
+    <script src="lang/pt.js"></script>
+    <script src="lang/it.js"></script>
+    <script src="lang/bg.js"></script>
+    <script src="lang/ro.js"></script>
+    <script src="lang/pl.js"></script>
+    <script src="lang/zh.js"></script>
+    <script src="lang/ko.js"></script>
+    <script src="lang/ja.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

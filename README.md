@@ -22,6 +22,9 @@ A cute, interactive Valentine's Day webpage with playful animations, a mischievo
 ## How to Use
 Open index.html in a browser. Use the language selector in the top-right and the accessibility menu for display options.
 
+## Editing Texts and Languages
+Every language has its own file in `lang/` (for example `lang/el.js` for Greek). To add one, copy a file, change the language code and texts, and add its `<script>` line to `index.html`. The language menu follows the order of those lines.
+
 ## Icon Attribution
 Cupid bow and arrow icon sourced from SVG Repo:
 https://www.svgrepo.com/svg/171822/cupid-bow-and-arrow
@@ -171,4 +174,6 @@ however on the second, let's have it be dog instead of cat
 57. I tested the site, and it looks perfect
 let's refactor index.html and split the css and javascript into their own files
 	- Moved the styles to style.css and the behavior to script.js, with no visual or functional changes.
+58. let's move every text and translation into its own separate file, separating each language into their own file/folder
+	- Moved all texts to one file per language in lang/, and translated the secret mode message and accessibility labels that were English only.
 </details>
