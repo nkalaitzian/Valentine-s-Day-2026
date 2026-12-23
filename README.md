@@ -22,6 +22,18 @@ A cute, interactive Valentine's Day webpage with playful animations, a mischievo
 ## How to Use
 Open index.html in a browser. Use the language selector in the top-right and the accessibility menu for display options.
 
+## Personal Links
+Add any of these to the end of the page's address:
+
+| Setting | Example | What it does |
+|---|---|---|
+| `to` | `?to=Maria` | Writes "For Maria" on the envelope |
+| `from` | `?from=Nikos` | Signs the letter |
+| `pet` | `?pet=cat` | Picks the mascot: `dog`, `cat`, `bunny`, `fox`, `bear` or `panda` |
+| `lang` | `?lang=en` | Opens in that language, using its file name in `lang/` |
+
+Join several with `&`, for example `?to=Maria&from=Nikos&pet=cat`. Names are part of the link, so anyone who has the link can read them.
+
 ## Editing Texts and Languages
 Every language has its own file in `lang/` (for example `lang/el.js` for Greek). To add one, copy a file, change the language code and texts, and add its `<script>` line to `index.html`. The language menu follows the order of those lines.
 

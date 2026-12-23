@@ -15,7 +15,7 @@ translations.es = {
         'Aquí el "no" está de vacaciones 😄'
     ],
     yes: 'Sí 💕',
-    no: 'No 🙈',
+    no: 'No',
     open: 'Abrir la carta',
     quiz: [
         ['¿Cómo tomas el café?', 'Contigo', 'Contigo, pero con hielo', 'El café soy yo'],

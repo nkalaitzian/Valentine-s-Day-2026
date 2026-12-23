@@ -15,7 +15,7 @@ translations.ro = {
         'Aici „nu” e în vacanță 😄'
     ],
     yes: 'Da 💕',
-    no: 'Nu 🙈',
+    no: 'Nu',
     open: 'Deschide scrisoarea',
     quiz: [
         ['Cum îți bei cafeaua?', 'Cu tine', 'Cu tine, dar cu gheață', 'Eu sunt cafeaua'],

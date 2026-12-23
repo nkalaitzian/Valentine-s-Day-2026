@@ -15,7 +15,7 @@ translations.en = {
         'This page giggles at "no" 😄'
     ],
     yes: 'Yes 💕',
-    no: 'No 🙈',
+    no: 'No',
     open: 'Open the letter',
     quiz: [
         ['How do you take your coffee?', 'With you', 'With you, but iced', 'I\'m the coffee'],

@@ -15,7 +15,7 @@ translations.pl = {
         'Tutaj „nie” ma wolne 😄'
     ],
     yes: 'Tak 💕',
-    no: 'Nie 🙈',
+    no: 'Nie',
     open: 'Otwórz list',
     quiz: [
         ['Z czym pijesz kawę?', 'Z tobą', 'Z tobą, ale mrożoną', 'To ja jestem kawą'],

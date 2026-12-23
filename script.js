@@ -18,6 +18,10 @@ const quizCard = document.getElementById('quizCard');
 const quizProgress = document.getElementById('quizProgress');
 const quizQuestion = document.getElementById('quizQuestion');
 const quizAnswers = document.getElementById('quizAnswers');
+const noLabel = noBtn.querySelector('.no-label');
+const noBubble = noBtn.querySelector('.no-bubble');
+const envelopeName = document.getElementById('envelopeName');
+const signature = document.getElementById('signature');
 const buttonRow = document.querySelector('.buttons');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -32,6 +36,7 @@ let keyBuffer = '';
 let lastTrailTime = 0;
 let loveMeterShown = false;
 let yesScale = 1;
+let lastNoLine = -1;
 const headerHearts = ['❤️', '💖', '💕', '💗', '🌸', '💘', '💞'];
 const settings = readParams(location.search, Object.keys(translations));
 let currentLang = settings.lang || getCookie('lang') || 'el';
@@ -93,15 +98,25 @@ function applyLanguage(lang) {
     document.querySelector('h1').textContent = t.header;
     setRandomSubtitle(t);
     yesBtn.textContent = t.yes;
-    noBtn.textContent = isMorphed ? t.yes : t.no;
+    setNoLabel(isMorphed ? t.yes : t.no);
     langSelect.value = currentLang;
-    sealBtn.setAttribute('aria-label', t.open);
+    showName(envelopeName, t.forName, settings.to);
+    showName(signature, t.fromName, settings.from);
+    // The envelope's own text is decoration to screen readers, so the seal says it too
+    sealBtn.setAttribute('aria-label', settings.to ? `${t.open}. ${envelopeName.textContent}` : t.open);
     fontReset.textContent = t.reset;
     for (const [id, label] of Object.entries(t.labels)) {
         document.getElementById(id)?.setAttribute('aria-label', label);
     }
     updateToggleButtons();
     if (document.body.classList.contains('quizzing')) renderQuiz();
+}
+
+function showName(el, template, name) {
+    el.hidden = !name;
+    el.classList.toggle('long', name.length > 16);
+    // A function, because names may contain $ patterns that replace() would expand
+    el.textContent = template.replace('{name}', () => name);
 }
 
 function updateLoveMeter() {
@@ -231,6 +246,29 @@ function placeNoButton(pickPosition) {
     glideFrom(noBtn, from, true);
 }
 
+function setNoLabel(text) {
+    noLabel.textContent = text;
+}
+
+function updateNoFeeling(isNear = false) {
+    noBtn.dataset.feeling = jumpCount >= 7 ? 'sweating' : jumpCount > 0 || isNear ? 'nervous' : 'calm';
+}
+
+// Lets No say something, in a bubble on whichever side has room
+function sayNo() {
+    const lines = translations[currentLang].noLines;
+    lastNoLine = (lastNoLine + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
+    noBubble.textContent = lines[lastNoLine];
+
+    const x = parseFloat(noBtn.style.left) + noBtn.offsetWidth / 2;
+    const roomAbove = parseFloat(noBtn.style.top) - document.getElementById('controls').getBoundingClientRect().bottom;
+    noBubble.classList.toggle('below', roomAbove < noBubble.offsetHeight + 14);
+    noBubble.classList.toggle('to-left', x > window.innerWidth / 2);
+    noBubble.classList.add('show');
+    clearTimeout(noBubble._hideTimer);
+    noBubble._hideTimer = setTimeout(() => noBubble.classList.remove('show'), 1200);
+}
+
 function moveNoButton() {
     jumpCount++;
     updateLoveMeter();
@@ -240,7 +278,7 @@ function moveNoButton() {
     // After 10 jumps, morph into a fake Yes button
     if (jumpCount >= 10) {
         isMorphed = true;
-        noBtn.textContent = translations[currentLang].yes;
+        setNoLabel(translations[currentLang].yes);
         noBtn.classList.add('morphed');
     }
 
@@ -249,6 +287,9 @@ function moveNoButton() {
         y: minY + Math.random() * (maxY - minY)
     }));
     updateYesButtonScale();
+    updateNoFeeling();
+    // Speaking would give the fake Yes away
+    if (!isMorphed) sayNo();
 }
 
 // Fake Yes was clicked: turn back into No and retreat to a corner
@@ -256,8 +297,9 @@ function resetToNo() {
     isMorphed = false;
     jumpCount = 0;
     setMood('idle');
+    updateNoFeeling();
     updateLoveMeter();
-    noBtn.textContent = translations[currentLang].no;
+    setNoLabel(translations[currentLang].no);
     noBtn.classList.remove('morphed');
 
     const fakeYesMessages = translations[currentLang].fakeYesMessages;
@@ -282,6 +324,8 @@ function resetUiState() {
     isMorphed = false;
     jumpCount = 0;
     setMood('idle');
+    updateNoFeeling();
+    noBubble.classList.remove('show');
     loveMeterShown = false;
     secretModeActive = false;
     document.body.classList.remove('secret-mode');
@@ -331,14 +375,14 @@ if (isTouchMode) {
         if (e.target === yesBtn) return;
 
         if (isMorphed) {
-            if (e.target === noBtn) {
+            if (noBtn.contains(e.target)) {
                 e.preventDefault();
                 resetToNo();
             }
             return;
         }
 
-        if (e.target === noBtn || e.target.closest('.buttons')) {
+        if (noBtn.contains(e.target) || e.target.closest('.buttons')) {
             e.preventDefault();
             moveNoButton();
         }
@@ -609,6 +653,8 @@ if (isTouchMode) {
     document.addEventListener('pointermove', (e) => {
         addCursorHeart(e.clientX, e.clientY);
         lookAt(e.clientX, e.clientY);
+        const no = noBtn.getBoundingClientRect();
+        updateNoFeeling(Math.hypot(e.clientX - no.left - no.width / 2, e.clientY - no.top - no.height / 2) < 140);
     });
 }
 

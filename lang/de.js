@@ -15,7 +15,7 @@ translations.de = {
         '"Nein" hat heute frei 😄'
     ],
     yes: 'Ja 💕',
-    no: 'Nein 🙈',
+    no: 'Nein',
     open: 'Den Brief öffnen',
     quiz: [
         ['Wie trinkst du deinen Kaffee?', 'Mit dir', 'Mit dir, aber eiskalt', 'Ich bin der Kaffee'],
