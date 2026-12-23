@@ -168,4 +168,7 @@ but I'm thinking for next year's valentine, we could do a short silly quiz befor
 56. keep all four questions and build the quiz
 however on the second, let's have it be dog instead of cat
 	- Added the quiz before the envelope in all languages, with the dog as the blanket thief.
+57. I tested the site, and it looks perfect
+let's refactor index.html and split the css and javascript into their own files
+	- Moved the styles to style.css and the behavior to script.js, with no visual or functional changes.
 </details>
