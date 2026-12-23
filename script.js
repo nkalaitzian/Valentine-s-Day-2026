@@ -33,16 +33,8 @@ let lastTrailTime = 0;
 let loveMeterShown = false;
 let yesScale = 1;
 const emojiPairs = ['🐱 ❤️', '🐶 💖', '🐰 💕', '🦊 💗', '🐻 🌸', '🐼 💘', '🐣 💞'];
-function getCookie(name) {
-    const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-    return match ? decodeURIComponent(match[1]) : null;
-}
-
-function setCookie(name, value, maxAgeSeconds) {
-    document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAgeSeconds}`;
-}
-
-let currentLang = getCookie('lang') || 'el';
+const settings = readParams(location.search, Object.keys(translations));
+let currentLang = settings.lang || getCookie('lang') || 'el';
 const isTouchMode = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
 function applyFontScale(scale) {
