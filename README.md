@@ -176,4 +176,10 @@ let's refactor index.html and split the css and javascript into their own files
 	- Moved the styles to style.css and the behavior to script.js, with no visual or functional changes.
 58. let's move every text and translation into its own separate file, separating each language into their own file/folder
 	- Moved all texts to one file per language in lang/, and translated the secret mode message and accessibility labels that were English only.
+59. can you think of ways to make the site more cutesey and likeable?
+	- Proposed a mascot, a No button with feelings, personal names, a keepsake after Yes, and soft sounds.
+60. let's add all of them in a plan, and also add a sixth, the ability to choose your mascot with a url param, like `?pet=cat`
+	- Wrote the plan for all six features in docs/superpowers/plans/.
+61. let's also plan a config page before any of that, inaccessible from nowhere in the page, just if someone knows to go to `/config`
+	- Added the config page to the plan, ahead of the other features.
 </details>
