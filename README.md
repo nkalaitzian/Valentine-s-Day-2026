@@ -3,14 +3,17 @@
 A cute, interactive Valentine's Day webpage with playful animations, a mischievous "No" button, multi-language support, and accessibility options.
 
 ## Features
-- Animated floating hearts background
+- Silly four-question quiz before the letter, where every answer is right (and one runs away)
+- Love letter opening: tap the wax seal (or wait 4 seconds) and the letter slides out of its envelope
+- Drifting rose petals and hearts, with a burst of petals on Yes
 - Playful "No" button that moves and morphs
-- Smooth jumping animation with heart trails
+- Smooth gliding animation with heart trails
 - Love meter that fills with jumps
 - Secret mode (LOVE key combo or double-click emoji)
 - Emoji header rotation on load and Yes clicks
 - Multi-language support with rotating subtitles
 - Accessibility controls (font size with reset/percent, colorblind palette, dark mode)
+- Respects the system's reduced motion setting
 - Cursor effects (heart cursor, cupid cursor in secret mode, trail)
 - Persistent preferences via cookies (language and accessibility)
 - Minimal footer links (Ko-fi + GitHub)
@@ -23,6 +26,9 @@ Open index.html in a browser. Use the language selector in the top-right and the
 Cupid bow and arrow icon sourced from SVG Repo:
 https://www.svgrepo.com/svg/171822/cupid-bow-and-arrow
 Recolored to match the site's pastel palette.
+
+## Font Attribution
+Alegreya by Juan Pablo del Peral (Huerta Tipográfica), bundled in `fonts/` under the SIL Open Font License 1.1 (see `fonts/LICENSE.txt`).
 
 ---
 
@@ -154,4 +160,12 @@ The cursor can still change to the cupid bow when secret mode is turned on
 	- Raised the maximum Yes-button scale so it keeps growing longer.
 53. remove the upper limit
 	- Removed the cap so the Yes button can grow indefinitely.
+54. let's try to improve the site and make it more elegant, romantic and beautiful to look at, with nice smooth animations
+	- Proposed three directions: a love letter, a moonlit garden, or polishing the existing look.
+55. go with the love letter
+but I'm thinking for next year's valentine, we could do a short silly quiz before, and end up with the love letter you're proposing
+	- Rebuilt the page as a love letter in a wax-sealed envelope, with new typography, colors and motion. The quiz is planned as the next step.
+56. keep all four questions and build the quiz
+however on the second, let's have it be dog instead of cat
+	- Added the quiz before the envelope in all languages, with the dog as the blanket thief.
 </details>
