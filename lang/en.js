@@ -19,7 +19,7 @@ translations.en = {
     open: 'Open the letter',
     quiz: [
         ['How do you take your coffee?', 'With you', 'With you, but iced', 'I\'m the coffee'],
-        ['Who steals the blanket?', 'Me', 'Also me', 'The dog, on my orders'],
+        ['Who steals the blanket?', 'Me', 'Also me'],
         ['What\'s the ideal date?', 'Pizza', 'Pizza, but fancy', 'Watching you choose a film for 2 hours'],
         ['How many kisses is too many?', 'Error: number not found', '7,000', 'None']
     ],

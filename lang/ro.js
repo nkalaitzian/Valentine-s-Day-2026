@@ -19,7 +19,7 @@ translations.ro = {
     open: 'Deschide scrisoarea',
     quiz: [
         ['Cum îți bei cafeaua?', 'Cu tine', 'Cu tine, dar cu gheață', 'Eu sunt cafeaua'],
-        ['Cine fură pătura?', 'Eu', 'Tot eu', 'Câinele, la ordinul meu'],
+        ['Cine fură pătura?', 'Eu', 'Tot eu'],
         ['Care e întâlnirea ideală?', 'Pizza', 'Pizza, dar elegantă', 'Să te privesc 2 ore cum alegi un film'],
         ['Câte săruturi sunt prea multe?', 'Eroare: număr negăsit', '7.000', 'Niciunul']
     ],

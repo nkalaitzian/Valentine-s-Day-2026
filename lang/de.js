@@ -19,7 +19,7 @@ translations.de = {
     open: 'Den Brief öffnen',
     quiz: [
         ['Wie trinkst du deinen Kaffee?', 'Mit dir', 'Mit dir, aber eiskalt', 'Ich bin der Kaffee'],
-        ['Wer klaut die Decke?', 'Ich', 'Auch ich', 'Der Hund, auf meinen Befehl'],
+        ['Wer klaut die Decke?', 'Ich', 'Auch ich'],
         ['Was ist das perfekte Date?', 'Pizza', 'Pizza, aber schick', 'Dir 2 Stunden beim Filmaussuchen zusehen'],
         ['Wie viele Küsse sind zu viele?', 'Fehler: Zahl nicht gefunden', '7.000', 'Keine']
     ],

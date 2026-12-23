@@ -19,7 +19,7 @@ translations.it = {
     open: 'Apri la lettera',
     quiz: [
         ['Come prendi il caffè?', 'Con te', 'Con te, ma freddo', 'Il caffè sono io'],
-        ['Chi ruba la coperta?', 'Io', 'Sempre io', 'Il cane, su mio ordine'],
+        ['Chi ruba la coperta?', 'Io', 'Sempre io'],
         ['Qual è l\'appuntamento ideale?', 'Pizza', 'Pizza, ma elegante', 'Guardarti scegliere un film per 2 ore'],
         ['Quanti baci sono troppi?', 'Errore: numero non trovato', '7.000', 'Nessuno']
     ],

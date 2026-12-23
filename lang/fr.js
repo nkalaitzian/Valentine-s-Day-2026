@@ -19,7 +19,7 @@ translations.fr = {
     open: 'Ouvrir la lettre',
     quiz: [
         ['Tu prends ton café comment ?', 'Avec toi', 'Avec toi, mais glacé', 'Le café, c\'est moi'],
-        ['Qui vole la couverture ?', 'Moi', 'Encore moi', 'Le chien, sur mes ordres'],
+        ['Qui vole la couverture ?', 'Moi', 'Encore moi'],
         ['C\'est quoi, le rendez-vous idéal ?', 'Une pizza', 'Une pizza, mais chic', 'Te regarder choisir un film pendant 2 heures'],
         ['À partir de combien de bisous, c\'est trop ?', 'Erreur : nombre introuvable', '7 000', 'Aucun']
     ],

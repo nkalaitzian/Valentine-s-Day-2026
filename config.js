@@ -30,7 +30,7 @@ function updatePage() {
 petChoices.innerHTML = PETS.map((pet, i) => `
     <label>
         <input type="radio" name="pet" value="${pet}" ${i === 0 ? 'checked' : ''}>
-        <span>${PET_EMOJI[pet]}</span>
+        <span>${petSvg(pet)}</span>
     </label>`).join('');
 form.elements.lang.append(...Object.entries(translations).map(([code, t]) => new Option(t.name, code)));
 const savedLang = getCookie('lang');

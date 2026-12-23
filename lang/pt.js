@@ -19,7 +19,7 @@ translations.pt = {
     open: 'Abrir a carta',
     quiz: [
         ['Como você toma seu café?', 'Com você', 'Com você, mas gelado', 'O café sou eu'],
-        ['Quem rouba o cobertor?', 'Eu', 'Eu também', 'O cachorro, por ordem minha'],
+        ['Quem rouba o cobertor?', 'Eu', 'Eu também'],
         ['Qual é o encontro ideal?', 'Pizza', 'Pizza, mas chique', 'Ver você escolher um filme por 2 horas'],
         ['Quantos beijos são demais?', 'Erro: número não encontrado', '7.000', 'Nenhum']
     ],

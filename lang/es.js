@@ -19,7 +19,7 @@ translations.es = {
     open: 'Abrir la carta',
     quiz: [
         ['¿Cómo tomas el café?', 'Contigo', 'Contigo, pero con hielo', 'El café soy yo'],
-        ['¿Quién roba la manta?', 'Yo', 'También yo', 'El perro, por orden mía'],
+        ['¿Quién roba la manta?', 'Yo', 'También yo'],
         ['¿Cuál es la cita ideal?', 'Pizza', 'Pizza, pero elegante', 'Verte elegir una película durante 2 horas'],
         ['¿Cuántos besos son demasiados?', 'Error: número no encontrado', '7.000', 'Ninguno']
     ],

@@ -32,7 +32,7 @@ let keyBuffer = '';
 let lastTrailTime = 0;
 let loveMeterShown = false;
 let yesScale = 1;
-const emojiPairs = ['🐱 ❤️', '🐶 💖', '🐰 💕', '🦊 💗', '🐻 🌸', '🐼 💘', '🐣 💞'];
+const headerHearts = ['❤️', '💖', '💕', '💗', '🌸', '💘', '💞'];
 const settings = readParams(location.search, Object.keys(translations));
 let currentLang = settings.lang || getCookie('lang') || 'el';
 const isTouchMode = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -142,8 +142,8 @@ function setRandomSubtitle(t) {
 
 function rotateEmojiHeader() {
     if (!emojiHeader) return;
-    const randomIndex = Math.floor(Math.random() * emojiPairs.length);
-    emojiHeader.textContent = emojiPairs[randomIndex];
+    const heart = headerHearts[Math.floor(Math.random() * headerHearts.length)];
+    emojiHeader.textContent = `${PET_EMOJI[settings.pet]} ${heart}`;
 }
 
 function activateSecretMode(source) {
@@ -234,6 +234,7 @@ function placeNoButton(pickPosition) {
 function moveNoButton() {
     jumpCount++;
     updateLoveMeter();
+    setMood(jumpCount >= 7 ? 'sad' : jumpCount >= 3 ? 'worried' : 'idle');
     yesScale = yesScale * 1.1;
 
     // After 10 jumps, morph into a fake Yes button
@@ -254,6 +255,7 @@ function moveNoButton() {
 function resetToNo() {
     isMorphed = false;
     jumpCount = 0;
+    setMood('idle');
     updateLoveMeter();
     noBtn.textContent = translations[currentLang].no;
     noBtn.classList.remove('morphed');
@@ -279,6 +281,7 @@ function resetUiState() {
 
     isMorphed = false;
     jumpCount = 0;
+    setMood('idle');
     loveMeterShown = false;
     secretModeActive = false;
     document.body.classList.remove('secret-mode');
@@ -347,6 +350,7 @@ yesBtn.addEventListener('click', () => {
     message.textContent = translations[currentLang].yesMessage;
     message.classList.add('show');
 
+    setMood('joy');
     rotateEmojiHeader();
     setRandomSubtitle(translations[currentLang]);
     updateLoveMeter();
@@ -466,6 +470,7 @@ async function openLetter() {
     }
     document.body.classList.remove('sealed');
     container.inert = false;
+    container.append(mascot);
     if (sealHadFocus) {
         document.querySelector('h1').focus();
     }
@@ -485,6 +490,10 @@ function renderQuiz() {
     const t = translations[currentLang];
     const total = t.quiz.length;
     const [question, ...answers] = t.quiz[quizStep] || [t.quizDone];
+    if (quizStep === 1) answers.push(t.thief[settings.pet]);
+
+    mascot.style.setProperty('--tilt', quizStep % 4 ? '-9deg' : '9deg');
+    setMood(quizStep === 1 ? 'thief' : quizStep < total ? 'curious' : 'idle');
 
     // The tab title would otherwise give the big question away
     document.title = question;
@@ -566,6 +575,7 @@ window.addEventListener('resize', () => {
 
 sealBtn.addEventListener('click', openLetter);
 
+quizCard.append(createMascot(settings.pet));
 langSelect.append(...Object.entries(translations).map(([code, t]) => new Option(t.name, code)));
 applyLanguage(currentLang);
 loadA11ySettings();
@@ -593,10 +603,12 @@ if (isTouchMode) {
     document.addEventListener('touchmove', (e) => {
         if (!e.touches || !e.touches[0]) return;
         addCursorHeart(e.touches[0].clientX, e.touches[0].clientY);
+        lookAt(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 } else {
     document.addEventListener('pointermove', (e) => {
         addCursorHeart(e.clientX, e.clientY);
+        lookAt(e.clientX, e.clientY);
     });
 }
 

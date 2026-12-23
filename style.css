@@ -348,6 +348,98 @@ h2 {
     z-index: 1;
 }
 
+/* The mascot sits on the top edge of whichever card it belongs to */
+#mascot {
+    --pet-size: 104px;
+    position: absolute;
+    left: 24px;
+    bottom: calc(100% - var(--pet-size) * 0.09);
+    width: var(--pet-size);
+    height: var(--pet-size);
+    pointer-events: none;
+}
+
+.container #mascot {
+    animation: pet-arrive 0.7s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+
+.pet {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% 96%;
+}
+
+.pet .head { transform-origin: 60px 90px; transition: transform 0.5s ease; }
+.pet .ears { transform-origin: 60px 50px; transition: transform 0.5s ease; }
+.pet .tail { transform-origin: 82px 102px; }
+.pet .lids { transform-origin: 60px 64px; }
+
+#mascot .eyes {
+    translate: var(--look-x, 0) var(--look-y, 0);
+    transition: translate 0.15s ease-out;
+}
+
+#mascot .lids { animation: blink 4.6s infinite; }
+#mascot .tail { animation: wag 1.6s ease-in-out infinite; }
+
+#mascot[data-mood="curious"] .head { transform: rotate(var(--tilt, 9deg)); }
+
+#mascot[data-mood="thief"] .blanket { display: inline; }
+#mascot[data-mood="thief"] .eyes { translate: 3px 0; }
+#mascot[data-mood="thief"] .pet { animation: sneak 2.4s ease-in-out infinite; }
+
+#mascot:is([data-mood="worried"], [data-mood="sad"]) .smile { display: none; }
+#mascot:is([data-mood="worried"], [data-mood="sad"]) .frown { display: inline; }
+#mascot:is([data-mood="worried"], [data-mood="sad"]) .tail { animation: none; }
+#mascot[data-mood="worried"] .head { transform: rotate(-4deg); }
+
+#mascot[data-mood="sad"] .head { transform: translateY(4px) rotate(5deg); }
+#mascot[data-mood="sad"] .ears { transform: translateY(7px) scale(1.04, 0.84); }
+#mascot[data-mood="sad"] .tear { display: inline; animation: tear 1.8s ease-in infinite; }
+
+#mascot[data-mood="joy"] .eyes { display: none; }
+#mascot[data-mood="joy"] .happy-eyes { display: inline; }
+#mascot[data-mood="joy"] .tail { animation-duration: 0.35s; }
+#mascot[data-mood="joy"] .pet { animation: spin-joy 0.8s ease-in-out, bounce 0.6s ease-in-out 0.8s infinite; }
+
+@keyframes pet-arrive {
+    from { transform: translateY(45%) scale(0.5); opacity: 0; }
+}
+
+@keyframes blink {
+    0%, 94%, 100% { transform: none; }
+    97% { transform: scaleY(0.08); }
+}
+
+@keyframes wag {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(9deg); }
+}
+
+@keyframes sneak {
+    0%, 100% { transform: none; }
+    50% { transform: translateX(4px) rotate(2deg); }
+}
+
+@keyframes tear {
+    0% { transform: none; opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateY(16px); opacity: 0; }
+}
+
+@keyframes spin-joy {
+    0% { transform: none; }
+    50% { transform: translateY(-34%) rotate(180deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1.05, 0.95); }
+    50% { transform: translateY(-12%) scale(0.97, 1.04); }
+}
+
 /* The letter */
 .container {
     position: relative;
@@ -703,6 +795,11 @@ body.config {
     transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
+.pet-choices svg {
+    width: 88%;
+    height: 88%;
+}
+
 .pet-choices input:checked + span {
     border-color: var(--yes);
     background: color-mix(in srgb, var(--paper), var(--petal-2) 35%);
@@ -759,6 +856,7 @@ body.config {
     h2 { font-size: 1.7em; }
     #controls { top: 12px; right: 12px; }
     .config-card { padding: 26px 20px 28px; }
+    #mascot { --pet-size: 68px; left: 14px; }
 }
 
 @media (max-height: 480px) {
@@ -770,6 +868,7 @@ body.config {
     .message { font-size: 1.1em; margin-top: 8px; min-height: 1.3em; }
     .quiz-card { width: min(90vw, 640px); padding: 18px 24px 22px; }
     .quiz-progress { margin-bottom: 8px; }
+    #mascot { --pet-size: 46px; }
     h2 { font-size: 1.5em; }
     .quiz-answers { flex-flow: row wrap; justify-content: center; margin-top: 14px; }
     .quiz-answer { font-size: 1.1em; padding: 8px 20px; }

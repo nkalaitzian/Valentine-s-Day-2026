@@ -19,7 +19,7 @@ translations.pl = {
     open: 'Otwórz list',
     quiz: [
         ['Z czym pijesz kawę?', 'Z tobą', 'Z tobą, ale mrożoną', 'To ja jestem kawą'],
-        ['Kto kradnie kołdrę?', 'Ja', 'Też ja', 'Pies, na mój rozkaz'],
+        ['Kto kradnie kołdrę?', 'Ja', 'Też ja'],
         ['Jaka jest idealna randka?', 'Pizza', 'Pizza, ale elegancka', 'Patrzeć 2 godziny, jak wybierasz film'],
         ['Ile buziaków to za dużo?', 'Błąd: nie znaleziono liczby', '7000', 'Zero']
     ],
