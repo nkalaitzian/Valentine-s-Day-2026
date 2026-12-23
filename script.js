@@ -41,6 +41,7 @@ let loveMeterShown = false;
 let yesScale = 1;
 let lastNoLine = -1;
 let acceptedAt = null;
+let buttonsSwappedAt = -Infinity;
 const headerHearts = ['❤️', '💖', '💕', '💗', '🌸', '💘', '💞'];
 const settings = readParams(location.search, Object.keys(translations));
 let currentLang = settings.lang || getCookie('lang') || 'el';
@@ -181,8 +182,11 @@ function activateSecretMode(source) {
     secretModeActive = true;
     document.body.classList.add('secret-mode');
     document.body.classList.add('cupid-cursor');
-    message.textContent = translations[currentLang].secretMode;
-    message.classList.add('show');
+    // Keep the congratulations once the answer is Yes
+    if (!acceptedAt) {
+        message.textContent = translations[currentLang].secretMode;
+        message.classList.add('show');
+    }
     scatterPetals(emojiHeader);
     rotateEmojiHeader();
     setRandomSubtitle(translations[currentLang]);
@@ -409,9 +413,15 @@ if (isTouchMode) {
 }
 
 // Handle Yes button click
+// Yes and the buttons that replace it share a spot, so a double tap would press both
+function justSwappedButtons() {
+    return performance.now() - buttonsSwappedAt < 700;
+}
+
 yesBtn.addEventListener('click', () => {
-    if (acceptedAt) return;
+    if (acceptedAt || justSwappedButtons()) return;
     acceptedAt = new Date();
+    buttonsSwappedAt = performance.now();
     const hadFocus = document.activeElement === yesBtn;
     scatterPetals(yesBtn);
     playSound('chime');
@@ -430,9 +440,13 @@ yesBtn.addEventListener('click', () => {
     updateYesButtonScale();
 });
 
-saveBtn.addEventListener('click', saveKeepsake);
+saveBtn.addEventListener('click', () => {
+    if (!justSwappedButtons()) saveKeepsake();
+});
 
 againBtn.addEventListener('click', () => {
+    if (justSwappedButtons()) return;
+    buttonsSwappedAt = performance.now();
     resetUiState();
     yesBtn.focus();
 });
@@ -694,9 +708,12 @@ langSelect.addEventListener('change', () => {
     setCookie('lang', nextLang, 60 * 60 * 24 * 365);
 });
 
-soundToggle.addEventListener('click', () => {
+soundToggle.addEventListener('click', async () => {
     setSound(!soundOn);
     updateToggleButtons();
+    // Lets the visitor hear that it worked
+    await unlockAudio();
+    playSound('squeak');
 });
 
 a11yToggle.addEventListener('click', () => {

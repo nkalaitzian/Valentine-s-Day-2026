@@ -28,8 +28,9 @@ async function drawKeepsake() {
     const forText = settings.to ? t.forName.replace('{name}', () => settings.to) : '';
     const fromText = settings.from ? t.fromName.replace('{name}', () => settings.from) : '';
     const date = formatStampDate();
+    // If a font cannot load, the device's own serif is good enough
     await Promise.all([500, 700].map((weight) =>
-        document.fonts.load(font(60, weight), [t.header, t.stamp, forText, fromText, date].join(''))));
+        document.fonts.load(font(60, weight), [t.header, t.stamp, forText, fromText, date].join('')).catch(() => {})));
     const pet = await petImage(settings.pet);
 
     // One line, made smaller until it fits

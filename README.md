@@ -206,4 +206,8 @@ let's refactor index.html and split the css and javascript into their own files
 	- Added the config page to the plan, ahead of the other features.
 62. go, build everything here starting with the config page
 	- Built the config page, mascot, nervous No button, personal names, keepsake picture and sounds.
+63. tip: you can upload screenshots in the PR directly with gh / it'll help me review the PR
+	- Attached the screenshots to the PR itself instead of committing them.
+64. open the PR with the screenshots once the review is done
+	- Fixed the review's findings (double tap on Yes, iPhone sound, picture without fonts, screen reader message, secret mode after Yes) and opened the PR.
 </details>

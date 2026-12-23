@@ -54,10 +54,16 @@ const SOUNDS = {
     }
 };
 
-function playSound(name) {
+// Browsers, iPhones most strictly, only allow audio that was started by a real click
+async function unlockAudio() {
     if (!soundOn) return;
-    // Created on first use, because browsers only allow audio after a click
     audio ??= new AudioContext();
-    if (audio.state === 'suspended') audio.resume();
-    SOUNDS[name]();
+    if (audio.state !== 'running') await audio.resume();
+}
+
+document.addEventListener('click', unlockAudio, true);
+
+function playSound(name) {
+    // Sounds scheduled while audio is blocked would all play at once later
+    if (soundOn && audio?.state === 'running') SOUNDS[name]();
 }
