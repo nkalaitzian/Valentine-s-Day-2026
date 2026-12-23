@@ -22,6 +22,9 @@ const noLabel = noBtn.querySelector('.no-label');
 const noBubble = noBtn.querySelector('.no-bubble');
 const envelopeName = document.getElementById('envelopeName');
 const signature = document.getElementById('signature');
+const saveBtn = document.getElementById('saveBtn');
+const againBtn = document.getElementById('againBtn');
+const soundToggle = document.getElementById('soundToggle');
 const buttonRow = document.querySelector('.buttons');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -37,6 +40,7 @@ let lastTrailTime = 0;
 let loveMeterShown = false;
 let yesScale = 1;
 let lastNoLine = -1;
+let acceptedAt = null;
 const headerHearts = ['❤️', '💖', '💕', '💗', '🌸', '💘', '💞'];
 const settings = readParams(location.search, Object.keys(translations));
 let currentLang = settings.lang || getCookie('lang') || 'el';
@@ -84,6 +88,8 @@ function updateToggleButtons() {
     cbToggle.classList.toggle('active', isColorblind);
     cbToggle.setAttribute('aria-pressed', String(isColorblind));
 
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+
     themeToggle.classList.toggle('active', isDarkMode);
     themeToggle.setAttribute('aria-pressed', String(isDarkMode));
     themeToggle.textContent = isDarkMode ? translations[currentLang].light : translations[currentLang].dark;
@@ -108,8 +114,18 @@ function applyLanguage(lang) {
     for (const [id, label] of Object.entries(t.labels)) {
         document.getElementById(id)?.setAttribute('aria-label', label);
     }
+    document.getElementById('stampText').textContent = t.stamp;
+    document.getElementById('stampDate').textContent = formatStampDate();
+    saveBtn.textContent = t.savePicture;
+    againBtn.textContent = t.startAgain;
+    if (acceptedAt) message.textContent = t.yesMessage;
     updateToggleButtons();
     if (document.body.classList.contains('quizzing')) renderQuiz();
+}
+
+// The day Yes was pressed, or today until then
+function formatStampDate() {
+    return new Intl.DateTimeFormat(currentLang, { dateStyle: 'long' }).format(acceptedAt || new Date());
 }
 
 function showName(el, template, name) {
@@ -271,6 +287,7 @@ function sayNo() {
 
 function moveNoButton() {
     jumpCount++;
+    playSound('squeak');
     updateLoveMeter();
     setMood(jumpCount >= 7 ? 'sad' : jumpCount >= 3 ? 'worried' : 'idle');
     yesScale = yesScale * 1.1;
@@ -317,6 +334,9 @@ function resetToNo() {
 }
 
 function resetUiState() {
+    // First, so the buttons are back on the page before they are measured
+    document.body.classList.remove('accepted');
+    acceptedAt = null;
     const noFrom = noBtn.getBoundingClientRect();
     const yesFrom = yesBtn.getBoundingClientRect();
     const hadFocus = document.activeElement === noBtn;
@@ -334,7 +354,6 @@ function resetUiState() {
     updateYesButtonScale();
 
     clearTimeout(message._hideTimer);
-    clearTimeout(message._resetTimer);
     message.classList.remove('show');
 
     noBtn.classList.remove('morphed');
@@ -391,24 +410,31 @@ if (isTouchMode) {
 
 // Handle Yes button click
 yesBtn.addEventListener('click', () => {
+    if (acceptedAt) return;
+    acceptedAt = new Date();
+    const hadFocus = document.activeElement === yesBtn;
+    scatterPetals(yesBtn);
+    playSound('chime');
+
+    clearTimeout(message._hideTimer);
     message.textContent = translations[currentLang].yesMessage;
     message.classList.add('show');
+    document.getElementById('stampDate').textContent = formatStampDate();
+    document.body.classList.add('accepted');
+    if (hadFocus) saveBtn.focus();
 
     setMood('joy');
     rotateEmojiHeader();
     setRandomSubtitle(translations[currentLang]);
-    updateLoveMeter();
-
-    scatterPetals(yesBtn);
-
     yesScale = 1;
     updateYesButtonScale();
+});
 
-    clearTimeout(message._hideTimer);
-    clearTimeout(message._resetTimer);
-    message._resetTimer = setTimeout(() => {
-        resetUiState();
-    }, 5000);
+saveBtn.addEventListener('click', saveKeepsake);
+
+againBtn.addEventListener('click', () => {
+    resetUiState();
+    yesBtn.focus();
 });
 
 // A burst of petals from an element, which then flutter down
@@ -473,6 +499,7 @@ async function playOpening() {
     const scale = Math.min(env.width * 0.92 / container.offsetWidth, env.height * 0.94 / container.offsetHeight);
     container.style.transform = `scale(${scale})`;
     container.style.visibility = 'visible';
+    playSound('rustle');
     await run(flap, [
         { transform: 'perspective(1000px) rotateX(0deg)' },
         { transform: 'perspective(1000px) rotateX(180deg)' }
@@ -508,6 +535,7 @@ async function openLetter() {
     if (letterOpened) return;
     letterOpened = true;
     const sealHadFocus = document.activeElement === sealBtn;
+    playSound('crack');
 
     if (!reducedMotion.matches) {
         await playOpening();
@@ -576,6 +604,7 @@ function dodge(btn) {
     btn.style.left = `${padding + Math.random() * (maxX - padding) - homeX}px`;
     btn.style.top = `${minY + Math.random() * (maxY - minY) - homeY}px`;
     glideFrom(btn, from, true);
+    playSound('squeak');
 }
 
 function moveQuizCard(frames, duration, easing) {
@@ -595,6 +624,7 @@ async function answerQuiz(btn) {
     quizProgress.children[quizStep - 1].classList.add('filled');
     await new Promise((resolve) => setTimeout(resolve, 350));
 
+    playSound('rustle');
     await moveQuizCard([quizCardHome, quizCardLeft], 320, 'ease-in');
     renderQuiz();
     await moveQuizCard([quizCardRight, quizCardHome], 520, 'cubic-bezier(0.22, 1, 0.36, 1)');
@@ -662,6 +692,11 @@ langSelect.addEventListener('change', () => {
     const nextLang = langSelect.value;
     applyLanguage(nextLang);
     setCookie('lang', nextLang, 60 * 60 * 24 * 365);
+});
+
+soundToggle.addEventListener('click', () => {
+    setSound(!soundOn);
+    updateToggleButtons();
 });
 
 a11yToggle.addEventListener('click', () => {

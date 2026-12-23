@@ -3,10 +3,14 @@
 A cute, interactive Valentine's Day webpage with playful animations, a mischievous "No" button, multi-language support, and accessibility options.
 
 ## Features
+- A mascot that watches the pointer and reacts to every choice (dog, cat, bunny, fox, bear or panda)
+- Personal links that address and sign the letter
 - Silly four-question quiz before the letter, where every answer is right (and one runs away)
 - Love letter opening: tap the wax seal (or wait 4 seconds) and the letter slides out of its envelope
 - Drifting rose petals and hearts, with a burst of petals on Yes
-- Playful "No" button that moves and morphs
+- Playful "No" button that moves, morphs, gets nervous and talks back
+- A stamped letter after Yes that can be saved or shared as a picture
+- Optional sounds, off by default
 - Smooth gliding animation with heart trails
 - Love meter that fills with jumps
 - Secret mode (LOVE key combo or double-click emoji)
@@ -36,6 +40,12 @@ Join several with `&`, for example `?to=Maria&from=Nikos&pet=cat`. Names are par
 
 ## Editing Texts and Languages
 Every language has its own file in `lang/` (for example `lang/el.js` for Greek). To add one, copy a file, change the language code and texts, and add its `<script>` line to `index.html`. The language menu follows the order of those lines.
+
+## Files
+- `index.html`, `style.css`, `script.js`: the page, its look and its flow
+- `mascot.js`, `keepsake.js`, `sounds.js`, `params.js`: the pets, the saved picture, the sounds and the link settings
+- `lang/`: all texts, one file per language
+- `tests/`: run with `node --test tests/*.test.js`
 
 ## Icon Attribution
 Cupid bow and arrow icon sourced from SVG Repo:
@@ -194,4 +204,6 @@ let's refactor index.html and split the css and javascript into their own files
 	- Wrote the plan for all six features in docs/superpowers/plans/.
 61. let's also plan a config page before any of that, inaccessible from nowhere in the page, just if someone knows to go to `/config`
 	- Added the config page to the plan, ahead of the other features.
+62. go, build everything here starting with the config page
+	- Built the config page, mascot, nervous No button, personal names, keepsake picture and sounds.
 </details>

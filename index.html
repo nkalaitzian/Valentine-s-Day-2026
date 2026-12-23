@@ -25,6 +25,13 @@
     </svg>
     <div id="controls">
         <select id="langSelect"></select>
+        <button id="soundToggle" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="speaker" d="M4 9.5H7.5L12 5.5V18.5L7.5 14.5H4Z"/>
+                <path class="waves" d="M15 9Q17.5 12 15 15M17.5 6.5Q22 12 17.5 17.5"/>
+                <path class="muted" d="M15.5 9.5L20.5 14.5M20.5 9.5L15.5 14.5"/>
+            </svg>
+        </button>
         <button id="a11yToggle" type="button" aria-expanded="false" aria-controls="a11yPanel">A11y</button>
         <div id="a11yPanel" class="a11y-panel" aria-hidden="true">
             <button id="fontDown" type="button" class="a11y-btn">A-</button>
@@ -80,6 +87,13 @@
                 <span class="no-bubble" aria-hidden="true"></span>
             </button>
         </div>
+        <div class="keepsake">
+            <div class="stamp"><strong id="stampText"></strong><span id="stampDate"></span></div>
+            <div class="keepsake-actions">
+                <button id="saveBtn" class="action primary" type="button"></button>
+                <button id="againBtn" class="action" type="button"></button>
+            </div>
+        </div>
         <div class="love-meter" aria-hidden="true">
             <div id="loveFill" class="love-meter-fill"></div>
         </div>
@@ -106,6 +120,8 @@
     <script src="lang/ja.js"></script>
     <script src="params.js"></script>
     <script src="mascot.js"></script>
+    <script src="keepsake.js"></script>
+    <script src="sounds.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
