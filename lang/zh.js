@@ -52,6 +52,46 @@ translations.zh = {
     reset: '重置',
     dark: '深色',
     light: '浅色',
+    pets: {
+        dog: '狗狗',
+        cat: '猫咪',
+        bunny: '兔子',
+        fox: '狐狸',
+        bear: '小熊',
+        panda: '熊猫'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: '狗狗，奉我之命',
+        cat: '猫咪，奉我之命',
+        bunny: '兔子，奉我之命',
+        fox: '狐狸，奉我之命',
+        bear: '小熊，奉我之命',
+        panda: '熊猫，奉我之命'
+    },
+    noLines: [
+        '呀！',
+        '今天不行！',
+        '太慢啦！',
+        '不不不',
+        '来抓我呀！',
+        '救命！'
+    ],
+    forName: '致 {name}',
+    fromName: '爱你的 {name}',
+    stamp: '正式成为情人',
+    savePicture: '保存图片',
+    startAgain: '重新开始',
+    config: {
+        title: '加点心意',
+        to: '送给谁？',
+        from: '谁送的？',
+        pet: '选一只小动物',
+        language: '语言',
+        copy: '复制链接',
+        copied: '已复制！',
+        open: '试一试'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: '选择语言',
@@ -60,6 +100,7 @@ translations.zh = {
         fontUp: '增大字号',
         fontReset: '重置字号',
         cbToggle: '色盲模式',
-        themeToggle: '深色模式'
+        themeToggle: '深色模式',
+        soundToggle: '声音'
     }
 };

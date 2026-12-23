@@ -52,6 +52,46 @@ translations.bg = {
     reset: 'Нулиране',
     dark: 'Тъмен',
     light: 'Светъл',
+    pets: {
+        dog: 'Куче',
+        cat: 'Котка',
+        bunny: 'Зайче',
+        fox: 'Лисица',
+        bear: 'Мечка',
+        panda: 'Панда'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'Кучето, по моя заповед',
+        cat: 'Котката, по моя заповед',
+        bunny: 'Зайчето, по моя заповед',
+        fox: 'Лисицата, по моя заповед',
+        bear: 'Мечката, по моя заповед',
+        panda: 'Пандата, по моя заповед'
+    },
+    noLines: [
+        'Иии!',
+        'Не днес!',
+        'Твърде бавно!',
+        'Не, не и не',
+        'Хвани ме!',
+        'Помощ!'
+    ],
+    forName: 'За {name}',
+    fromName: 'С любов, {name}',
+    stamp: 'Официално Валентини',
+    savePicture: 'Запази снимка',
+    startAgain: 'Отначало',
+    config: {
+        title: 'Направи го лично',
+        to: 'За кого е?',
+        from: 'От кого е?',
+        pet: 'Избери животинче',
+        language: 'Език',
+        copy: 'Копирай връзката',
+        copied: 'Копирано!',
+        open: 'Пробвай'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Избор на език',
@@ -60,6 +100,7 @@ translations.bg = {
         fontUp: 'Увеличаване на шрифта',
         fontReset: 'Нулиране на размера на шрифта',
         cbToggle: 'Режим за далтонисти',
-        themeToggle: 'Тъмен режим'
+        themeToggle: 'Тъмен режим',
+        soundToggle: 'Звук'
     }
 };

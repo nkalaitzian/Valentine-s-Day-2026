@@ -25,3 +25,16 @@ test('all 13 languages have the same texts', () => {
     assert.ok(!JSON.stringify(shape(translations.en)).includes('EMPTY'));
     for (const [code, t] of Object.entries(translations)) assert.deepEqual(shape(t), shape(translations.en), code);
 });
+
+test('newer texts are present and complete', () => {
+    for (const [code, t] of Object.entries(translations)) {
+        for (const key of ['pets', 'thief']) {
+            assert.deepEqual(Object.keys(t[key] || {}), ['dog', 'cat', 'bunny', 'fox', 'bear', 'panda'], `${code} ${key}`);
+        }
+        assert.equal(t.noLines?.length, 6, `${code} noLines`);
+        for (const key of ['forName', 'fromName']) assert.equal(t[key]?.split('{name}').length, 2, `${code} ${key}`);
+        for (const key of ['stamp', 'savePicture', 'startAgain']) assert.ok(t[key], `${code} ${key}`);
+        for (const key of ['title', 'to', 'from', 'pet', 'language', 'copy', 'copied', 'open']) assert.ok(t.config?.[key], `${code} config.${key}`);
+        assert.ok(t.labels.soundToggle, `${code} sound label`);
+    }
+});

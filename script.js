@@ -98,7 +98,7 @@ function applyLanguage(lang) {
     sealBtn.setAttribute('aria-label', t.open);
     fontReset.textContent = t.reset;
     for (const [id, label] of Object.entries(t.labels)) {
-        document.getElementById(id).setAttribute('aria-label', label);
+        document.getElementById(id)?.setAttribute('aria-label', label);
     }
     updateToggleButtons();
     if (document.body.classList.contains('quizzing')) renderQuiz();

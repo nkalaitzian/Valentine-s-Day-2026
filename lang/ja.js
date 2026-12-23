@@ -52,6 +52,46 @@ translations.ja = {
     reset: 'リセット',
     dark: 'ダーク',
     light: 'ライト',
+    pets: {
+        dog: '犬',
+        cat: '猫',
+        bunny: 'うさぎ',
+        fox: 'きつね',
+        bear: 'くま',
+        panda: 'パンダ'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: '犬（私の命令で）',
+        cat: '猫（私の命令で）',
+        bunny: 'うさぎ（私の命令で）',
+        fox: 'きつね（私の命令で）',
+        bear: 'くま（私の命令で）',
+        panda: 'パンダ（私の命令で）'
+    },
+    noLines: [
+        'ひゃっ！',
+        '今日はダメ！',
+        '遅いよ！',
+        'ダメダメダメ',
+        'つかまえて！',
+        '助けて！'
+    ],
+    forName: '{name}さんへ',
+    fromName: '愛をこめて、{name}',
+    stamp: '公式バレンタインカップル',
+    savePicture: '画像を保存',
+    startAgain: '最初から',
+    config: {
+        title: 'あなただけの手紙に',
+        to: '誰に贈る？',
+        from: '誰から？',
+        pet: '動物を選ぶ',
+        language: '言語',
+        copy: 'リンクをコピー',
+        copied: 'コピーしました！',
+        open: '試してみる'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: '言語を選択',
@@ -60,6 +100,7 @@ translations.ja = {
         fontUp: '文字を大きくする',
         fontReset: '文字サイズをリセット',
         cbToggle: '色覚サポートモード',
-        themeToggle: 'ダークモード'
+        themeToggle: 'ダークモード',
+        soundToggle: 'サウンド'
     }
 };

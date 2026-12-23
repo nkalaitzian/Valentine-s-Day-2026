@@ -25,7 +25,8 @@ function readParams(search, langs = []) {
 function buildLink(base, { pet, to, from, lang }) {
     const values = { pet: pet === PETS[0] ? '' : pet, to: cleanName(to), from: cleanName(from), lang };
     const params = new URLSearchParams(Object.entries(values).filter(([, value]) => value));
-    return params.size ? `${base}?${params}` : base;
+    const query = params.toString();
+    return query ? `${base}?${query}` : base;
 }
 
 function getCookie(name) {

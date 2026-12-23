@@ -618,6 +618,135 @@ body.cupid-cursor select {
     cursor: url('cupid-cursor.svg') 8 8, pointer;
 }
 
+/* The hidden config page */
+body.config {
+    overflow: auto;
+    padding: 20px 0;
+}
+
+.config-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    width: min(92vw, 520px);
+    margin: auto;
+    padding: 34px 40px 36px;
+    background: var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px var(--shadow), 0 26px 60px -12px var(--shadow);
+}
+
+.config-card h1 {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    border: none;
+    font-size: 1.15em;
+}
+
+.field input:not([type="radio"]),
+.field select,
+.link-text {
+    width: 100%;
+    padding: 9px 14px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+}
+
+.field option {
+    color: #222;
+    background: #fff;
+}
+
+.link-text {
+    color: var(--ink-soft);
+    border-style: dashed;
+    text-overflow: ellipsis;
+}
+
+.pet-choices {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.pet-choices label {
+    position: relative;
+}
+
+.pet-choices input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.pet-choices span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    font-size: 1.5rem;
+    font-style: normal;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pet-choices input:checked + span {
+    border-color: var(--yes);
+    background: color-mix(in srgb, var(--paper), var(--petal-2) 35%);
+}
+
+.pet-choices input:focus-visible + span {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.config-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.action {
+    padding: 10px 26px;
+    font-size: 1.15em;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    transition: filter 0.3s ease, border-color 0.3s ease;
+}
+
+.action:hover {
+    border-color: var(--petal-1);
+}
+
+.action.primary {
+    color: #fff;
+    background: var(--yes);
+    border-color: var(--yes);
+}
+
+.action.primary:hover {
+    filter: brightness(1.1);
+}
+
 @media (max-width: 600px) {
     .container { padding: 32px 22px 26px; }
     .emoji-header { font-size: 2.5em; }
@@ -629,6 +758,7 @@ body.cupid-cursor select {
     .quiz-card { padding: 28px 20px 34px; }
     h2 { font-size: 1.7em; }
     #controls { top: 12px; right: 12px; }
+    .config-card { padding: 26px 20px 28px; }
 }
 
 @media (max-height: 480px) {

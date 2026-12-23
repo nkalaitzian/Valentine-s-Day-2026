@@ -52,6 +52,46 @@ translations.it = {
     reset: 'Ripristina',
     dark: 'Scuro',
     light: 'Chiaro',
+    pets: {
+        dog: 'Cane',
+        cat: 'Gatto',
+        bunny: 'Coniglio',
+        fox: 'Volpe',
+        bear: 'Orso',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'Il cane, su mio ordine',
+        cat: 'Il gatto, su mio ordine',
+        bunny: 'Il coniglio, su mio ordine',
+        fox: 'La volpe, su mio ordine',
+        bear: 'L\'orso, su mio ordine',
+        panda: 'Il panda, su mio ordine'
+    },
+    noLines: [
+        'Iiih!',
+        'Non oggi!',
+        'Troppo lento!',
+        'No, no e no',
+        'Prendimi!',
+        'Aiuto!'
+    ],
+    forName: 'Per {name}',
+    fromName: 'Con amore, {name}',
+    stamp: 'Ufficialmente Valentini',
+    savePicture: 'Salva immagine',
+    startAgain: 'Ricomincia',
+    config: {
+        title: 'Rendilo personale',
+        to: 'Per chi è?',
+        from: 'Da parte di chi?',
+        pet: 'Scegli un animaletto',
+        language: 'Lingua',
+        copy: 'Copia link',
+        copied: 'Copiato!',
+        open: 'Provalo'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Scegli la lingua',
@@ -60,6 +100,7 @@ translations.it = {
         fontUp: 'Aumenta la dimensione del testo',
         fontReset: 'Ripristina la dimensione del testo',
         cbToggle: 'Modalità per daltonici',
-        themeToggle: 'Modalità scura'
+        themeToggle: 'Modalità scura',
+        soundToggle: 'Suono'
     }
 };

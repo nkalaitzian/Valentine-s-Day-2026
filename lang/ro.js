@@ -52,6 +52,46 @@ translations.ro = {
     reset: 'Resetează',
     dark: 'Întunecat',
     light: 'Luminos',
+    pets: {
+        dog: 'Câine',
+        cat: 'Pisică',
+        bunny: 'Iepuraș',
+        fox: 'Vulpe',
+        bear: 'Urs',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'Câinele, la ordinul meu',
+        cat: 'Pisica, la ordinul meu',
+        bunny: 'Iepurașul, la ordinul meu',
+        fox: 'Vulpea, la ordinul meu',
+        bear: 'Ursul, la ordinul meu',
+        panda: 'Panda, la ordinul meu'
+    },
+    noLines: [
+        'Iiih!',
+        'Nu azi!',
+        'Prea încet!',
+        'Nu, nu și nu',
+        'Prinde-mă!',
+        'Ajutor!'
+    ],
+    forName: 'Pentru {name}',
+    fromName: 'Cu drag, {name}',
+    stamp: 'Oficial Valentini',
+    savePicture: 'Salvează imaginea',
+    startAgain: 'De la capăt',
+    config: {
+        title: 'Fă-o personală',
+        to: 'Pentru cine e?',
+        from: 'De la cine e?',
+        pet: 'Alege un animăluț',
+        language: 'Limbă',
+        copy: 'Copiază linkul',
+        copied: 'Copiat!',
+        open: 'Încearcă'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Alege limba',
@@ -60,6 +100,7 @@ translations.ro = {
         fontUp: 'Mărește textul',
         fontReset: 'Resetează dimensiunea textului',
         cbToggle: 'Mod pentru daltonism',
-        themeToggle: 'Mod întunecat'
+        themeToggle: 'Mod întunecat',
+        soundToggle: 'Sunet'
     }
 };
