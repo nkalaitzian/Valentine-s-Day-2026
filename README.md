@@ -210,4 +210,6 @@ let's refactor index.html and split the css and javascript into their own files
 	- Attached the screenshots to the PR itself instead of committing them.
 64. open the PR with the screenshots once the review is done
 	- Fixed the review's findings (double tap on Yes, iPhone sound, picture without fonts, screen reader message, secret mode after Yes) and opened the PR.
+65. merge it
+	- Merged the PR into main, which publishes the site.
 </details>
