@@ -10,7 +10,7 @@ A cute, interactive Valentine's Day webpage with playful animations, a mischievo
 - Drifting rose petals and hearts, with a burst of petals on Yes
 - Playful "No" button that moves, morphs, gets nervous and talks back
 - A stamped letter after Yes that can be saved or shared as a picture
-- Optional sounds, off by default
+- Optional sounds, off by default, with a volume bar under the sound button
 - Smooth gliding animation with heart trails
 - Love meter that fills with jumps
 - Secret mode (LOVE key combo or double-click emoji)
@@ -212,4 +212,10 @@ let's refactor index.html and split the css and javascript into their own files
 	- Fixed the review's findings (double tap on Yes, iPhone sound, picture without fonts, screen reader message, secret mode after Yes) and opened the PR.
 65. merge it
 	- Merged the PR into main, which publishes the site.
+66. delete the cuter-valentine branch / also, I click the sound icon and nothing happens
+	- Deleted the branch, made every sound three times louder and the sound button answer with the chime.
+67. it's too loud / when I go over the sound button, can't it extend downwards into a volume control bar?
+	- Lowered the default volume and made the sound button unroll into a volume bar that is remembered.
+68. push it
+	- Published the volume bar.
 </details>

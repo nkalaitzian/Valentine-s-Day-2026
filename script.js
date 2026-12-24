@@ -25,6 +25,8 @@ const signature = document.getElementById('signature');
 const saveBtn = document.getElementById('saveBtn');
 const againBtn = document.getElementById('againBtn');
 const soundToggle = document.getElementById('soundToggle');
+const soundControl = document.getElementById('soundControl');
+const volumeSlider = document.getElementById('volumeSlider');
 const buttonRow = document.querySelector('.buttons');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -90,6 +92,7 @@ function updateToggleButtons() {
     cbToggle.setAttribute('aria-pressed', String(isColorblind));
 
     soundToggle.setAttribute('aria-pressed', String(soundOn));
+    volumeSlider.value = soundOn ? volume : 0;
 
     themeToggle.classList.toggle('active', isDarkMode);
     themeToggle.setAttribute('aria-pressed', String(isDarkMode));
@@ -709,11 +712,25 @@ langSelect.addEventListener('change', () => {
 });
 
 soundToggle.addEventListener('click', async () => {
-    setSound(!soundOn);
+    // At least 40, so turning sound on is never too quiet to notice
+    setVolume(soundOn ? 0 : Math.max(volume, 40));
     updateToggleButtons();
+    soundControl.classList.toggle('open', soundOn);
     // Lets the visitor hear that it worked
     await unlockAudio();
+    playSound('chime');
+});
+
+// Only when the drag ends, so dragging to zero does not remember the 5 it passed
+volumeSlider.addEventListener('change', async () => {
+    setVolume(volumeSlider.valueAsNumber);
+    updateToggleButtons();
+    await unlockAudio();
     playSound('squeak');
+});
+
+document.addEventListener('pointerdown', (e) => {
+    if (!soundControl.contains(e.target)) soundControl.classList.remove('open');
 });
 
 a11yToggle.addEventListener('click', () => {

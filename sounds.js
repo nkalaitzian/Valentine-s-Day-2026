@@ -1,10 +1,25 @@
 // Small synthesised sounds. Off until the visitor turns them on.
 let soundOn = getCookie('sound') === '1';
+let volume = Number(getCookie('volume')) || 60;
 let audio = null;
 
 function setSound(on) {
     soundOn = on;
     setCookie('sound', on ? '1' : '0', 60 * 60 * 24 * 365);
+}
+
+// Zero turns the sound off and keeps the last volume for next time
+function setVolume(percent) {
+    if (percent > 0) {
+        volume = percent;
+        setCookie('volume', percent, 60 * 60 * 24 * 365);
+    }
+    setSound(percent > 0);
+}
+
+// Squared because ears hear loudness that way; above 3 the loudest sounds would distort
+function loudness() {
+    return 3 * (volume / 100) ** 2;
 }
 
 function playTone(type, from, to, start, duration, peak) {
@@ -15,7 +30,7 @@ function playTone(type, from, to, start, duration, peak) {
     osc.frequency.setValueAtTime(from, at);
     osc.frequency.exponentialRampToValueAtTime(to, at + duration);
     gain.gain.setValueAtTime(0.0001, at);
-    gain.gain.exponentialRampToValueAtTime(peak, at + 0.015);
+    gain.gain.exponentialRampToValueAtTime(peak * loudness(), at + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
     osc.connect(gain).connect(audio.destination);
     osc.start(at);
@@ -32,7 +47,7 @@ function playNoise(filterType, frequency, start, duration, peak) {
     source.buffer = buffer;
     filter.type = filterType;
     filter.frequency.value = frequency;
-    gain.gain.value = peak;
+    gain.gain.value = peak * loudness();
     source.connect(filter).connect(gain).connect(audio.destination);
     source.start(audio.currentTime + start);
 }
