@@ -77,6 +77,17 @@ translations.de = {
         'Fang mich!',
         'Hilfe!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Nochmal, nochmal!',
+        'Mehr streicheln, bitte!',
+        'Ja, genau da!',
+        'So sanfte Hände!',
+        'Ich hab dich sooo lieb!',
+        'Bester Tag überhaupt!',
+        'Hihi, das kitzelt!',
+        'Du bist mein Lieblingsmensch!'
+    ],
     forName: 'Für {name}',
     fromName: 'In Liebe, {name}',
     stamp: 'Offiziell ein Valentinspaar',

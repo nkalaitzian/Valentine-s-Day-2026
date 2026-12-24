@@ -77,6 +77,17 @@ translations.ro = {
         'Prinde-mă!',
         'Ajutor!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Încă o dată!',
+        'Mai vreau mângâieri!',
+        'Da, fix acolo!',
+        'Ce mâini fine ai!',
+        'Te iubesc atâââta!',
+        'Cea mai bună zi!',
+        'Hihi, mă gâdilă!',
+        'Ești omul meu preferat!'
+    ],
     forName: 'Pentru {name}',
     fromName: 'Cu drag, {name}',
     stamp: 'Oficial Valentini',

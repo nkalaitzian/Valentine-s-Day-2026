@@ -19,7 +19,7 @@ const quizProgress = document.getElementById('quizProgress');
 const quizQuestion = document.getElementById('quizQuestion');
 const quizAnswers = document.getElementById('quizAnswers');
 const noLabel = noBtn.querySelector('.no-label');
-const noBubble = noBtn.querySelector('.no-bubble');
+const noBubble = noBtn.querySelector('.bubble');
 const envelopeName = document.getElementById('envelopeName');
 const signature = document.getElementById('signature');
 const saveBtn = document.getElementById('saveBtn');
@@ -41,7 +41,6 @@ let keyBuffer = '';
 let lastTrailTime = 0;
 let loveMeterShown = false;
 let yesScale = 1;
-let lastNoLine = -1;
 let acceptedAt = null;
 let buttonsSwappedAt = -Infinity;
 const headerHearts = ['❤️', '💖', '💕', '💗', '🌸', '💘', '💞'];
@@ -123,6 +122,7 @@ function applyLanguage(lang) {
     saveBtn.textContent = t.savePicture;
     againBtn.textContent = t.startAgain;
     if (acceptedAt) message.textContent = t.yesMessage;
+    petBtn.setAttribute('aria-label', t.pets[settings.pet]);
     updateToggleButtons();
     if (document.body.classList.contains('quizzing')) renderQuiz();
 }
@@ -277,19 +277,23 @@ function updateNoFeeling(isNear = false) {
     noBtn.dataset.feeling = jumpCount >= 7 ? 'sweating' : jumpCount > 0 || isNear ? 'nervous' : 'calm';
 }
 
+// Shows a random line, never the same one twice in a row
+function say(bubble, lines, duration) {
+    const others = lines.filter((line) => line !== bubble.textContent);
+    bubble.textContent = others[Math.floor(Math.random() * others.length)];
+    bubble.classList.add('show');
+    clearTimeout(bubble._hideTimer);
+    bubble._hideTimer = setTimeout(() => bubble.classList.remove('show'), duration);
+}
+
 // Lets No say something, in a bubble on whichever side has room
 function sayNo() {
-    const lines = translations[currentLang].noLines;
-    lastNoLine = (lastNoLine + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
-    noBubble.textContent = lines[lastNoLine];
+    say(noBubble, translations[currentLang].noLines, 1200);
 
     const x = parseFloat(noBtn.style.left) + noBtn.offsetWidth / 2;
     const roomAbove = parseFloat(noBtn.style.top) - document.getElementById('controls').getBoundingClientRect().bottom;
     noBubble.classList.toggle('below', roomAbove < noBubble.offsetHeight + 14);
     noBubble.classList.toggle('to-left', x > window.innerWidth / 2);
-    noBubble.classList.add('show');
-    clearTimeout(noBubble._hideTimer);
-    noBubble._hideTimer = setTimeout(() => noBubble.classList.remove('show'), 1200);
 }
 
 function moveNoButton() {
@@ -667,6 +671,22 @@ window.addEventListener('resize', () => {
 sealBtn.addEventListener('click', openLetter);
 
 quizCard.append(createMascot(settings.pet));
+const petBtn = mascot.querySelector('.pet-btn');
+petBtn.addEventListener('click', () => {
+    say(mascot.querySelector('.bubble'), translations[currentLang].petLines, 1800);
+    playSound('squeak');
+    const rect = petBtn.getBoundingClientRect();
+    [0.2, 0.5, 0.8].forEach((at, i) => popHeart(rect.left + rect.width * at, rect.top + 6, 18, i * 90));
+    if (reducedMotion.matches) return;
+    // Leans into the hand; the CSS moods carry on afterwards
+    petBtn.animate([
+        { transform: 'none' },
+        { transform: 'scale(1.1, 0.86)' },
+        { transform: 'scale(0.96, 1.05)' },
+        { transform: 'scale(1.06, 0.92)' },
+        { transform: 'none' }
+    ], { duration: 600, easing: 'ease-in-out' });
+});
 langSelect.append(...Object.entries(translations).map(([code, t]) => new Option(t.name, code)));
 applyLanguage(currentLang);
 loadA11ySettings();

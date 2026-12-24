@@ -77,6 +77,17 @@ translations.en = {
         'Catch me!',
         'Help!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Again, again!',
+        'More pets, please!',
+        'Yes, right there!',
+        'Your hands are so soft!',
+        'I love you this much!',
+        'Best day ever!',
+        'Hehe, that tickles!',
+        'You’re my favourite human!'
+    ],
     forName: 'For {name}',
     fromName: 'With love, {name}',
     stamp: 'Officially Valentines',

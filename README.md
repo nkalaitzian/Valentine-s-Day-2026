@@ -4,6 +4,7 @@ A cute, interactive Valentine's Day webpage with playful animations, a mischievo
 
 ## Features
 - A mascot that watches the pointer and reacts to every choice (dog, cat, bunny, fox, bear or panda)
+- Pet the mascot: the cursor becomes a hand, and each click gets a random cute reply
 - Personal links that address and sign the letter
 - Silly four-question quiz before the letter, where every answer is right (and one runs away)
 - Love letter opening: tap the wax seal (or wait 4 seconds) and the letter slides out of its envelope
@@ -218,4 +219,8 @@ let's refactor index.html and split the css and javascript into their own files
 	- Lowered the default volume and made the sound button unroll into a volume bar that is remembered.
 68. push it
 	- Published the volume bar.
+69. can we also make the pet interactible? / like when the cursor is hovering over it, it turns into a hand that's about to pet it, and when you pet it, it says something cutesy but random
+	- Made the pet a button with hand cursors, a happy squish with hearts, and eight random replies in every language.
+70. push it
+	- Published the pettable mascot.
 </details>

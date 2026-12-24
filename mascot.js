@@ -87,8 +87,7 @@ let mascot = null;
 function createMascot(pet) {
     mascot = document.createElement('div');
     mascot.id = 'mascot';
-    mascot.setAttribute('aria-hidden', 'true');
-    mascot.innerHTML = petSvg(pet);
+    mascot.innerHTML = `<button class="pet-btn" type="button">${petSvg(pet)}</button><span class="bubble" role="status"></span>`;
     setMood('idle');
     return mascot;
 }

@@ -77,6 +77,17 @@ translations.ko = {
         '나 잡아 봐라!',
         '살려 줘!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        '또, 또 해줘!',
+        '더 쓰다듬어 줘!',
+        '응, 바로 거기!',
+        '손이 정말 부드러워!',
+        '이만큼 사랑해!',
+        '오늘 최고로 행복해!',
+        '히히, 간지러워!',
+        '네가 제일 좋아!'
+    ],
     forName: '{name}에게',
     fromName: '사랑을 담아, {name}',
     stamp: '공식 발렌타인 커플',

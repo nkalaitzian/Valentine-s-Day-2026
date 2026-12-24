@@ -77,6 +77,17 @@ translations.pl = {
         'Złap mnie!',
         'Ratunku!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Jeszcze, jeszcze!',
+        'Poproszę więcej głasków!',
+        'Tak, właśnie tu!',
+        'Jakie miękkie dłonie!',
+        'Kocham cię aż tak!',
+        'Najlepszy dzień na świecie!',
+        'Hihi, to łaskocze!',
+        'To ty jesteś moim człowiekiem!'
+    ],
     forName: 'Dla: {name}',
     fromName: 'Z miłością, {name}',
     stamp: 'Oficjalnie Walentynki',

@@ -77,6 +77,17 @@ translations.it = {
         'Prendimi!',
         'Aiuto!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Ancora, ancora!',
+        'Altre coccole, ti prego!',
+        'Sì, proprio lì!',
+        'Che mani morbide!',
+        'Ti voglio tanto bene!',
+        'Il giorno più bello!',
+        'Hihi, mi fai il solletico!',
+        'Sei il mio umano preferito!'
+    ],
     forName: 'Per {name}',
     fromName: 'Con amore, {name}',
     stamp: 'Ufficialmente Valentini',

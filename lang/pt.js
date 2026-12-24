@@ -77,6 +77,17 @@ translations.pt = {
         'Me pega!',
         'Socorro!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Outra vez, outra vez!',
+        'Mais festinhas, por favor!',
+        'Sim, mesmo aí!',
+        'Que mãos tão macias!',
+        'Gosto taaanto de ti!',
+        'O melhor dia de sempre!',
+        'Hihi, faz cócegas!',
+        'És o meu humano favorito!'
+    ],
     forName: 'Para {name}',
     fromName: 'Com amor, {name}',
     stamp: 'Oficialmente namorados',

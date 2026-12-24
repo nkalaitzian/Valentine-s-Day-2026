@@ -77,6 +77,17 @@ translations.fr = {
         'Attrape-moi !',
         'Au secours !'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        'Encore, encore !',
+        'Plus de caresses, stp !',
+        'Oui, juste là !',
+        'Tes mains sont si douces !',
+        'Je t’aime gros comme ça !',
+        'Le plus beau des jours !',
+        'Hihi, ça chatouille !',
+        'Tu es mon humain préféré !'
+    ],
     forName: 'Pour {name}',
     fromName: 'Avec amour, {name}',
     stamp: 'Officiellement Valentins',

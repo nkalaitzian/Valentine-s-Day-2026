@@ -77,6 +77,17 @@ translations.zh = {
         '来抓我呀！',
         '救命！'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        '还要，还要！',
+        '再摸摸我嘛！',
+        '对，就是那里！',
+        '你的手好软呀！',
+        '我超级超级爱你！',
+        '今天最开心啦！',
+        '嘻嘻，好痒呀！',
+        '我最喜欢你啦！'
+    ],
     forName: '致 {name}',
     fromName: '爱你的 {name}',
     stamp: '正式成为情人',

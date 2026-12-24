@@ -77,6 +77,17 @@ translations.es = {
         '¡Atrápame!',
         '¡Socorro!'
     ],
+    // Said by the pet when it is petted
+    petLines: [
+        '¡Otra vez, otra vez!',
+        '¡Más mimos, porfa!',
+        '¡Sí, justo ahí!',
+        '¡Qué manos tan suaves!',
+        '¡Te quiero así de mucho!',
+        '¡El mejor día de todos!',
+        '¡Jiji, qué cosquillas!',
+        '¡Eres mi humano favorito!'
+    ],
     forName: 'Para {name}',
     fromName: 'Con amor, {name}',
     stamp: 'Oficialmente San Valentín',

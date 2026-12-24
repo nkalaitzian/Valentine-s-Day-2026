@@ -32,6 +32,7 @@ test('newer texts are present and complete', () => {
             assert.deepEqual(Object.keys(t[key] || {}), ['dog', 'cat', 'bunny', 'fox', 'bear', 'panda'], `${code} ${key}`);
         }
         assert.equal(t.noLines?.length, 6, `${code} noLines`);
+        assert.equal(new Set(t.petLines).size, 8, `${code} petLines`);
         for (const key of ['forName', 'fromName']) assert.equal(t[key]?.split('{name}').length, 2, `${code} ${key}`);
         for (const key of ['stamp', 'savePicture', 'startAgain']) assert.ok(t[key], `${code} ${key}`);
         for (const key of ['title', 'to', 'from', 'pet', 'language', 'copy', 'copied', 'open']) assert.ok(t.config?.[key], `${code} config.${key}`);
