@@ -18,6 +18,13 @@ const quizCard = document.getElementById('quizCard');
 const quizProgress = document.getElementById('quizProgress');
 const quizQuestion = document.getElementById('quizQuestion');
 const quizAnswers = document.getElementById('quizAnswers');
+const noLabel = noBtn.querySelector('.no-label');
+const noBubble = noBtn.querySelector('.no-bubble');
+const envelopeName = document.getElementById('envelopeName');
+const signature = document.getElementById('signature');
+const saveBtn = document.getElementById('saveBtn');
+const againBtn = document.getElementById('againBtn');
+const soundToggle = document.getElementById('soundToggle');
 const buttonRow = document.querySelector('.buttons');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -32,17 +39,12 @@ let keyBuffer = '';
 let lastTrailTime = 0;
 let loveMeterShown = false;
 let yesScale = 1;
-const emojiPairs = ['🐱 ❤️', '🐶 💖', '🐰 💕', '🦊 💗', '🐻 🌸', '🐼 💘', '🐣 💞'];
-function getCookie(name) {
-    const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-    return match ? decodeURIComponent(match[1]) : null;
-}
-
-function setCookie(name, value, maxAgeSeconds) {
-    document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAgeSeconds}`;
-}
-
-let currentLang = getCookie('lang') || 'el';
+let lastNoLine = -1;
+let acceptedAt = null;
+let buttonsSwappedAt = -Infinity;
+const headerHearts = ['❤️', '💖', '💕', '💗', '🌸', '💘', '💞'];
+const settings = readParams(location.search, Object.keys(translations));
+let currentLang = settings.lang || getCookie('lang') || 'el';
 const isTouchMode = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
 function applyFontScale(scale) {
@@ -87,6 +89,8 @@ function updateToggleButtons() {
     cbToggle.classList.toggle('active', isColorblind);
     cbToggle.setAttribute('aria-pressed', String(isColorblind));
 
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+
     themeToggle.classList.toggle('active', isDarkMode);
     themeToggle.setAttribute('aria-pressed', String(isDarkMode));
     themeToggle.textContent = isDarkMode ? translations[currentLang].light : translations[currentLang].dark;
@@ -101,15 +105,35 @@ function applyLanguage(lang) {
     document.querySelector('h1').textContent = t.header;
     setRandomSubtitle(t);
     yesBtn.textContent = t.yes;
-    noBtn.textContent = isMorphed ? t.yes : t.no;
+    setNoLabel(isMorphed ? t.yes : t.no);
     langSelect.value = currentLang;
-    sealBtn.setAttribute('aria-label', t.open);
+    showName(envelopeName, t.forName, settings.to);
+    showName(signature, t.fromName, settings.from);
+    // The envelope's own text is decoration to screen readers, so the seal says it too
+    sealBtn.setAttribute('aria-label', settings.to ? `${t.open}. ${envelopeName.textContent}` : t.open);
     fontReset.textContent = t.reset;
     for (const [id, label] of Object.entries(t.labels)) {
-        document.getElementById(id).setAttribute('aria-label', label);
+        document.getElementById(id)?.setAttribute('aria-label', label);
     }
+    document.getElementById('stampText').textContent = t.stamp;
+    document.getElementById('stampDate').textContent = formatStampDate();
+    saveBtn.textContent = t.savePicture;
+    againBtn.textContent = t.startAgain;
+    if (acceptedAt) message.textContent = t.yesMessage;
     updateToggleButtons();
     if (document.body.classList.contains('quizzing')) renderQuiz();
+}
+
+// The day Yes was pressed, or today until then
+function formatStampDate() {
+    return new Intl.DateTimeFormat(currentLang, { dateStyle: 'long' }).format(acceptedAt || new Date());
+}
+
+function showName(el, template, name) {
+    el.hidden = !name;
+    el.classList.toggle('long', name.length > 16);
+    // A function, because names may contain $ patterns that replace() would expand
+    el.textContent = template.replace('{name}', () => name);
 }
 
 function updateLoveMeter() {
@@ -150,16 +174,19 @@ function setRandomSubtitle(t) {
 
 function rotateEmojiHeader() {
     if (!emojiHeader) return;
-    const randomIndex = Math.floor(Math.random() * emojiPairs.length);
-    emojiHeader.textContent = emojiPairs[randomIndex];
+    const heart = headerHearts[Math.floor(Math.random() * headerHearts.length)];
+    emojiHeader.textContent = `${PET_EMOJI[settings.pet]} ${heart}`;
 }
 
 function activateSecretMode(source) {
     secretModeActive = true;
     document.body.classList.add('secret-mode');
     document.body.classList.add('cupid-cursor');
-    message.textContent = translations[currentLang].secretMode;
-    message.classList.add('show');
+    // Keep the congratulations once the answer is Yes
+    if (!acceptedAt) {
+        message.textContent = translations[currentLang].secretMode;
+        message.classList.add('show');
+    }
     scatterPetals(emojiHeader);
     rotateEmojiHeader();
     setRandomSubtitle(translations[currentLang]);
@@ -239,15 +266,40 @@ function placeNoButton(pickPosition) {
     glideFrom(noBtn, from, true);
 }
 
+function setNoLabel(text) {
+    noLabel.textContent = text;
+}
+
+function updateNoFeeling(isNear = false) {
+    noBtn.dataset.feeling = jumpCount >= 7 ? 'sweating' : jumpCount > 0 || isNear ? 'nervous' : 'calm';
+}
+
+// Lets No say something, in a bubble on whichever side has room
+function sayNo() {
+    const lines = translations[currentLang].noLines;
+    lastNoLine = (lastNoLine + 1 + Math.floor(Math.random() * (lines.length - 1))) % lines.length;
+    noBubble.textContent = lines[lastNoLine];
+
+    const x = parseFloat(noBtn.style.left) + noBtn.offsetWidth / 2;
+    const roomAbove = parseFloat(noBtn.style.top) - document.getElementById('controls').getBoundingClientRect().bottom;
+    noBubble.classList.toggle('below', roomAbove < noBubble.offsetHeight + 14);
+    noBubble.classList.toggle('to-left', x > window.innerWidth / 2);
+    noBubble.classList.add('show');
+    clearTimeout(noBubble._hideTimer);
+    noBubble._hideTimer = setTimeout(() => noBubble.classList.remove('show'), 1200);
+}
+
 function moveNoButton() {
     jumpCount++;
+    playSound('squeak');
     updateLoveMeter();
+    setMood(jumpCount >= 7 ? 'sad' : jumpCount >= 3 ? 'worried' : 'idle');
     yesScale = yesScale * 1.1;
 
     // After 10 jumps, morph into a fake Yes button
     if (jumpCount >= 10) {
         isMorphed = true;
-        noBtn.textContent = translations[currentLang].yes;
+        setNoLabel(translations[currentLang].yes);
         noBtn.classList.add('morphed');
     }
 
@@ -256,14 +308,19 @@ function moveNoButton() {
         y: minY + Math.random() * (maxY - minY)
     }));
     updateYesButtonScale();
+    updateNoFeeling();
+    // Speaking would give the fake Yes away
+    if (!isMorphed) sayNo();
 }
 
 // Fake Yes was clicked: turn back into No and retreat to a corner
 function resetToNo() {
     isMorphed = false;
     jumpCount = 0;
+    setMood('idle');
+    updateNoFeeling();
     updateLoveMeter();
-    noBtn.textContent = translations[currentLang].no;
+    setNoLabel(translations[currentLang].no);
     noBtn.classList.remove('morphed');
 
     const fakeYesMessages = translations[currentLang].fakeYesMessages;
@@ -281,12 +338,18 @@ function resetToNo() {
 }
 
 function resetUiState() {
+    // First, so the buttons are back on the page before they are measured
+    document.body.classList.remove('accepted');
+    acceptedAt = null;
     const noFrom = noBtn.getBoundingClientRect();
     const yesFrom = yesBtn.getBoundingClientRect();
     const hadFocus = document.activeElement === noBtn;
 
     isMorphed = false;
     jumpCount = 0;
+    setMood('idle');
+    updateNoFeeling();
+    noBubble.classList.remove('show');
     loveMeterShown = false;
     secretModeActive = false;
     document.body.classList.remove('secret-mode');
@@ -295,7 +358,6 @@ function resetUiState() {
     updateYesButtonScale();
 
     clearTimeout(message._hideTimer);
-    clearTimeout(message._resetTimer);
     message.classList.remove('show');
 
     noBtn.classList.remove('morphed');
@@ -336,14 +398,14 @@ if (isTouchMode) {
         if (e.target === yesBtn) return;
 
         if (isMorphed) {
-            if (e.target === noBtn) {
+            if (noBtn.contains(e.target)) {
                 e.preventDefault();
                 resetToNo();
             }
             return;
         }
 
-        if (e.target === noBtn || e.target.closest('.buttons')) {
+        if (noBtn.contains(e.target) || e.target.closest('.buttons')) {
             e.preventDefault();
             moveNoButton();
         }
@@ -351,24 +413,42 @@ if (isTouchMode) {
 }
 
 // Handle Yes button click
+// Yes and the buttons that replace it share a spot, so a double tap would press both
+function justSwappedButtons() {
+    return performance.now() - buttonsSwappedAt < 700;
+}
+
 yesBtn.addEventListener('click', () => {
-    message.textContent = translations[currentLang].yesMessage;
-    message.classList.add('show');
-
-    rotateEmojiHeader();
-    setRandomSubtitle(translations[currentLang]);
-    updateLoveMeter();
-
+    if (acceptedAt || justSwappedButtons()) return;
+    acceptedAt = new Date();
+    buttonsSwappedAt = performance.now();
+    const hadFocus = document.activeElement === yesBtn;
     scatterPetals(yesBtn);
-
-    yesScale = 1;
-    updateYesButtonScale();
+    playSound('chime');
 
     clearTimeout(message._hideTimer);
-    clearTimeout(message._resetTimer);
-    message._resetTimer = setTimeout(() => {
-        resetUiState();
-    }, 5000);
+    message.textContent = translations[currentLang].yesMessage;
+    message.classList.add('show');
+    document.getElementById('stampDate').textContent = formatStampDate();
+    document.body.classList.add('accepted');
+    if (hadFocus) saveBtn.focus();
+
+    setMood('joy');
+    rotateEmojiHeader();
+    setRandomSubtitle(translations[currentLang]);
+    yesScale = 1;
+    updateYesButtonScale();
+});
+
+saveBtn.addEventListener('click', () => {
+    if (!justSwappedButtons()) saveKeepsake();
+});
+
+againBtn.addEventListener('click', () => {
+    if (justSwappedButtons()) return;
+    buttonsSwappedAt = performance.now();
+    resetUiState();
+    yesBtn.focus();
 });
 
 // A burst of petals from an element, which then flutter down
@@ -433,6 +513,7 @@ async function playOpening() {
     const scale = Math.min(env.width * 0.92 / container.offsetWidth, env.height * 0.94 / container.offsetHeight);
     container.style.transform = `scale(${scale})`;
     container.style.visibility = 'visible';
+    playSound('rustle');
     await run(flap, [
         { transform: 'perspective(1000px) rotateX(0deg)' },
         { transform: 'perspective(1000px) rotateX(180deg)' }
@@ -468,12 +549,14 @@ async function openLetter() {
     if (letterOpened) return;
     letterOpened = true;
     const sealHadFocus = document.activeElement === sealBtn;
+    playSound('crack');
 
     if (!reducedMotion.matches) {
         await playOpening();
     }
     document.body.classList.remove('sealed');
     container.inert = false;
+    container.append(mascot);
     if (sealHadFocus) {
         document.querySelector('h1').focus();
     }
@@ -493,6 +576,10 @@ function renderQuiz() {
     const t = translations[currentLang];
     const total = t.quiz.length;
     const [question, ...answers] = t.quiz[quizStep] || [t.quizDone];
+    if (quizStep === 1) answers.push(t.thief[settings.pet]);
+
+    mascot.style.setProperty('--tilt', quizStep % 4 ? '-9deg' : '9deg');
+    setMood(quizStep === 1 ? 'thief' : quizStep < total ? 'curious' : 'idle');
 
     // The tab title would otherwise give the big question away
     document.title = question;
@@ -531,6 +618,7 @@ function dodge(btn) {
     btn.style.left = `${padding + Math.random() * (maxX - padding) - homeX}px`;
     btn.style.top = `${minY + Math.random() * (maxY - minY) - homeY}px`;
     glideFrom(btn, from, true);
+    playSound('squeak');
 }
 
 function moveQuizCard(frames, duration, easing) {
@@ -550,6 +638,7 @@ async function answerQuiz(btn) {
     quizProgress.children[quizStep - 1].classList.add('filled');
     await new Promise((resolve) => setTimeout(resolve, 350));
 
+    playSound('rustle');
     await moveQuizCard([quizCardHome, quizCardLeft], 320, 'ease-in');
     renderQuiz();
     await moveQuizCard([quizCardRight, quizCardHome], 520, 'cubic-bezier(0.22, 1, 0.36, 1)');
@@ -574,6 +663,7 @@ window.addEventListener('resize', () => {
 
 sealBtn.addEventListener('click', openLetter);
 
+quizCard.append(createMascot(settings.pet));
 langSelect.append(...Object.entries(translations).map(([code, t]) => new Option(t.name, code)));
 applyLanguage(currentLang);
 loadA11ySettings();
@@ -601,10 +691,14 @@ if (isTouchMode) {
     document.addEventListener('touchmove', (e) => {
         if (!e.touches || !e.touches[0]) return;
         addCursorHeart(e.touches[0].clientX, e.touches[0].clientY);
+        lookAt(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
 } else {
     document.addEventListener('pointermove', (e) => {
         addCursorHeart(e.clientX, e.clientY);
+        lookAt(e.clientX, e.clientY);
+        const no = noBtn.getBoundingClientRect();
+        updateNoFeeling(Math.hypot(e.clientX - no.left - no.width / 2, e.clientY - no.top - no.height / 2) < 140);
     });
 }
 
@@ -612,6 +706,14 @@ langSelect.addEventListener('change', () => {
     const nextLang = langSelect.value;
     applyLanguage(nextLang);
     setCookie('lang', nextLang, 60 * 60 * 24 * 365);
+});
+
+soundToggle.addEventListener('click', async () => {
+    setSound(!soundOn);
+    updateToggleButtons();
+    // Lets the visitor hear that it worked
+    await unlockAudio();
+    playSound('squeak');
 });
 
 a11yToggle.addEventListener('click', () => {

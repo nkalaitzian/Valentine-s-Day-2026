@@ -3,10 +3,14 @@
 A cute, interactive Valentine's Day webpage with playful animations, a mischievous "No" button, multi-language support, and accessibility options.
 
 ## Features
+- A mascot that watches the pointer and reacts to every choice (dog, cat, bunny, fox, bear or panda)
+- Personal links that address and sign the letter
 - Silly four-question quiz before the letter, where every answer is right (and one runs away)
 - Love letter opening: tap the wax seal (or wait 4 seconds) and the letter slides out of its envelope
 - Drifting rose petals and hearts, with a burst of petals on Yes
-- Playful "No" button that moves and morphs
+- Playful "No" button that moves, morphs, gets nervous and talks back
+- A stamped letter after Yes that can be saved or shared as a picture
+- Optional sounds, off by default
 - Smooth gliding animation with heart trails
 - Love meter that fills with jumps
 - Secret mode (LOVE key combo or double-click emoji)
@@ -22,8 +26,26 @@ A cute, interactive Valentine's Day webpage with playful animations, a mischievo
 ## How to Use
 Open index.html in a browser. Use the language selector in the top-right and the accessibility menu for display options.
 
+## Personal Links
+Add any of these to the end of the page's address:
+
+| Setting | Example | What it does |
+|---|---|---|
+| `to` | `?to=Maria` | Writes "For Maria" on the envelope |
+| `from` | `?from=Nikos` | Signs the letter |
+| `pet` | `?pet=cat` | Picks the mascot: `dog`, `cat`, `bunny`, `fox`, `bear` or `panda` |
+| `lang` | `?lang=en` | Opens in that language, using its file name in `lang/` |
+
+Join several with `&`, for example `?to=Maria&from=Nikos&pet=cat`. Names are part of the link, so anyone who has the link can read them.
+
 ## Editing Texts and Languages
 Every language has its own file in `lang/` (for example `lang/el.js` for Greek). To add one, copy a file, change the language code and texts, and add its `<script>` line to `index.html`. The language menu follows the order of those lines.
+
+## Files
+- `index.html`, `style.css`, `script.js`: the page, its look and its flow
+- `mascot.js`, `keepsake.js`, `sounds.js`, `params.js`: the pets, the saved picture, the sounds and the link settings
+- `lang/`: all texts, one file per language
+- `tests/`: run with `node --test tests/*.test.js`
 
 ## Icon Attribution
 Cupid bow and arrow icon sourced from SVG Repo:
@@ -176,4 +198,18 @@ let's refactor index.html and split the css and javascript into their own files
 	- Moved the styles to style.css and the behavior to script.js, with no visual or functional changes.
 58. let's move every text and translation into its own separate file, separating each language into their own file/folder
 	- Moved all texts to one file per language in lang/, and translated the secret mode message and accessibility labels that were English only.
+59. can you think of ways to make the site more cutesey and likeable?
+	- Proposed a mascot, a No button with feelings, personal names, a keepsake after Yes, and soft sounds.
+60. let's add all of them in a plan, and also add a sixth, the ability to choose your mascot with a url param, like `?pet=cat`
+	- Wrote the plan for all six features in docs/superpowers/plans/.
+61. let's also plan a config page before any of that, inaccessible from nowhere in the page, just if someone knows to go to `/config`
+	- Added the config page to the plan, ahead of the other features.
+62. go, build everything here starting with the config page
+	- Built the config page, mascot, nervous No button, personal names, keepsake picture and sounds.
+63. tip: you can upload screenshots in the PR directly with gh / it'll help me review the PR
+	- Attached the screenshots to the PR itself instead of committing them.
+64. open the PR with the screenshots once the review is done
+	- Fixed the review's findings (double tap on Yes, iPhone sound, picture without fonts, screen reader message, secret mode after Yes) and opened the PR.
+65. merge it
+	- Merged the PR into main, which publishes the site.
 </details>

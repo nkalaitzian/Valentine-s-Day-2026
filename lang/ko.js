@@ -15,11 +15,11 @@ translations.ko = {
         '“아니오”는 오늘 휴가 😄'
     ],
     yes: '응 💕',
-    no: '아니 🙈',
+    no: '아니',
     open: '편지 열기',
     quiz: [
         ['커피는 어떻게 마셔?', '너랑 같이', '너랑 같이, 아이스로', '내가 바로 커피야'],
-        ['이불을 뺏어 가는 범인은?', '나', '그것도 나', '강아지, 내 명령으로'],
+        ['이불을 뺏어 가는 범인은?', '나', '그것도 나'],
         ['가장 이상적인 데이트는?', '피자', '근사한 피자', '네가 2시간 동안 영화 고르는 거 구경하기'],
         ['뽀뽀는 몇 번부터 너무 많은 걸까?', '오류: 숫자를 찾을 수 없음', '7,000번', '0번']
     ],
@@ -52,6 +52,46 @@ translations.ko = {
     reset: '초기화',
     dark: '어둡게',
     light: '밝게',
+    pets: {
+        dog: '강아지',
+        cat: '고양이',
+        bunny: '토끼',
+        fox: '여우',
+        bear: '곰',
+        panda: '판다'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: '강아지, 내 명령으로',
+        cat: '고양이, 내 명령으로',
+        bunny: '토끼, 내 명령으로',
+        fox: '여우, 내 명령으로',
+        bear: '곰, 내 명령으로',
+        panda: '판다, 내 명령으로'
+    },
+    noLines: [
+        '꺅!',
+        '오늘은 안 돼!',
+        '너무 느려!',
+        '아니 아니 아니',
+        '나 잡아 봐라!',
+        '살려 줘!'
+    ],
+    forName: '{name}에게',
+    fromName: '사랑을 담아, {name}',
+    stamp: '공식 발렌타인 커플',
+    savePicture: '그림 저장',
+    startAgain: '처음부터',
+    config: {
+        title: '나만의 편지 만들기',
+        to: '누구에게 보내?',
+        from: '누가 보내?',
+        pet: '동물 고르기',
+        language: '언어',
+        copy: '링크 복사',
+        copied: '복사했어!',
+        open: '열어 보기'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: '언어 선택',
@@ -60,6 +100,7 @@ translations.ko = {
         fontUp: '글자 크게',
         fontReset: '글자 크기 초기화',
         cbToggle: '색각 이상 모드',
-        themeToggle: '다크 모드'
+        themeToggle: '다크 모드',
+        soundToggle: '소리'
     }
 };

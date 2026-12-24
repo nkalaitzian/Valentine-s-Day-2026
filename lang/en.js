@@ -15,11 +15,11 @@ translations.en = {
         'This page giggles at "no" 😄'
     ],
     yes: 'Yes 💕',
-    no: 'No 🙈',
+    no: 'No',
     open: 'Open the letter',
     quiz: [
         ['How do you take your coffee?', 'With you', 'With you, but iced', 'I\'m the coffee'],
-        ['Who steals the blanket?', 'Me', 'Also me', 'The dog, on my orders'],
+        ['Who steals the blanket?', 'Me', 'Also me'],
         ['What\'s the ideal date?', 'Pizza', 'Pizza, but fancy', 'Watching you choose a film for 2 hours'],
         ['How many kisses is too many?', 'Error: number not found', '7,000', 'None']
     ],
@@ -52,6 +52,46 @@ translations.en = {
     reset: 'Reset',
     dark: 'Dark',
     light: 'Light',
+    pets: {
+        dog: 'Dog',
+        cat: 'Cat',
+        bunny: 'Bunny',
+        fox: 'Fox',
+        bear: 'Bear',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'The dog, on my orders',
+        cat: 'The cat, on my orders',
+        bunny: 'The bunny, on my orders',
+        fox: 'The fox, on my orders',
+        bear: 'The bear, on my orders',
+        panda: 'The panda, on my orders'
+    },
+    noLines: [
+        'Eep!',
+        'Not today!',
+        'Too slow!',
+        'Nope nope nope',
+        'Catch me!',
+        'Help!'
+    ],
+    forName: 'For {name}',
+    fromName: 'With love, {name}',
+    stamp: 'Officially Valentines',
+    savePicture: 'Save picture',
+    startAgain: 'Start again',
+    config: {
+        title: 'Make it personal',
+        to: 'Who is it for?',
+        from: 'Who is it from?',
+        pet: 'Choose a pet',
+        language: 'Language',
+        copy: 'Copy link',
+        copied: 'Copied!',
+        open: 'Try it'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Select language',
@@ -60,6 +100,7 @@ translations.en = {
         fontUp: 'Increase font size',
         fontReset: 'Reset font size',
         cbToggle: 'Toggle colorblind mode',
-        themeToggle: 'Toggle dark mode'
+        themeToggle: 'Toggle dark mode',
+        soundToggle: 'Sound'
     }
 };

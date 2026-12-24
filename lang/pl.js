@@ -15,11 +15,11 @@ translations.pl = {
         'Tutaj „nie” ma wolne 😄'
     ],
     yes: 'Tak 💕',
-    no: 'Nie 🙈',
+    no: 'Nie',
     open: 'Otwórz list',
     quiz: [
         ['Z czym pijesz kawę?', 'Z tobą', 'Z tobą, ale mrożoną', 'To ja jestem kawą'],
-        ['Kto kradnie kołdrę?', 'Ja', 'Też ja', 'Pies, na mój rozkaz'],
+        ['Kto kradnie kołdrę?', 'Ja', 'Też ja'],
         ['Jaka jest idealna randka?', 'Pizza', 'Pizza, ale elegancka', 'Patrzeć 2 godziny, jak wybierasz film'],
         ['Ile buziaków to za dużo?', 'Błąd: nie znaleziono liczby', '7000', 'Zero']
     ],
@@ -52,6 +52,46 @@ translations.pl = {
     reset: 'Resetuj',
     dark: 'Ciemny',
     light: 'Jasny',
+    pets: {
+        dog: 'Pies',
+        cat: 'Kot',
+        bunny: 'Królik',
+        fox: 'Lis',
+        bear: 'Niedźwiedź',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'Pies, na mój rozkaz',
+        cat: 'Kot, na mój rozkaz',
+        bunny: 'Królik, na mój rozkaz',
+        fox: 'Lis, na mój rozkaz',
+        bear: 'Niedźwiedź, na mój rozkaz',
+        panda: 'Panda, na mój rozkaz'
+    },
+    noLines: [
+        'Iiik!',
+        'Nie dziś!',
+        'Za wolno!',
+        'Nie, nie i nie',
+        'Złap mnie!',
+        'Ratunku!'
+    ],
+    forName: 'Dla: {name}',
+    fromName: 'Z miłością, {name}',
+    stamp: 'Oficjalnie Walentynki',
+    savePicture: 'Zapisz obrazek',
+    startAgain: 'Od początku',
+    config: {
+        title: 'Dodaj coś od siebie',
+        to: 'Dla kogo?',
+        from: 'Od kogo?',
+        pet: 'Wybierz zwierzaka',
+        language: 'Język',
+        copy: 'Kopiuj link',
+        copied: 'Skopiowano!',
+        open: 'Wypróbuj'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Wybierz język',
@@ -60,6 +100,7 @@ translations.pl = {
         fontUp: 'Powiększ tekst',
         fontReset: 'Przywróć rozmiar tekstu',
         cbToggle: 'Tryb dla daltonistów',
-        themeToggle: 'Tryb ciemny'
+        themeToggle: 'Tryb ciemny',
+        soundToggle: 'Dźwięk'
     }
 };

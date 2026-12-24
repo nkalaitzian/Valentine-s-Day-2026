@@ -15,11 +15,11 @@ translations.es = {
         'Aquí el "no" está de vacaciones 😄'
     ],
     yes: 'Sí 💕',
-    no: 'No 🙈',
+    no: 'No',
     open: 'Abrir la carta',
     quiz: [
         ['¿Cómo tomas el café?', 'Contigo', 'Contigo, pero con hielo', 'El café soy yo'],
-        ['¿Quién roba la manta?', 'Yo', 'También yo', 'El perro, por orden mía'],
+        ['¿Quién roba la manta?', 'Yo', 'También yo'],
         ['¿Cuál es la cita ideal?', 'Pizza', 'Pizza, pero elegante', 'Verte elegir una película durante 2 horas'],
         ['¿Cuántos besos son demasiados?', 'Error: número no encontrado', '7.000', 'Ninguno']
     ],
@@ -52,6 +52,46 @@ translations.es = {
     reset: 'Restablecer',
     dark: 'Oscuro',
     light: 'Claro',
+    pets: {
+        dog: 'Perro',
+        cat: 'Gato',
+        bunny: 'Conejo',
+        fox: 'Zorro',
+        bear: 'Oso',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'El perro, por orden mía',
+        cat: 'El gato, por orden mía',
+        bunny: 'El conejo, por orden mía',
+        fox: 'El zorro, por orden mía',
+        bear: 'El oso, por orden mía',
+        panda: 'El panda, por orden mía'
+    },
+    noLines: [
+        '¡Iiih!',
+        '¡Hoy no!',
+        '¡Muy lento!',
+        'No, no y no',
+        '¡Atrápame!',
+        '¡Socorro!'
+    ],
+    forName: 'Para {name}',
+    fromName: 'Con amor, {name}',
+    stamp: 'Oficialmente San Valentín',
+    savePicture: 'Guardar imagen',
+    startAgain: 'Empezar de nuevo',
+    config: {
+        title: 'Hazlo personal',
+        to: '¿Para quién es?',
+        from: '¿De parte de quién?',
+        pet: 'Elige una mascota',
+        language: 'Idioma',
+        copy: 'Copiar enlace',
+        copied: '¡Copiado!',
+        open: 'Probar'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Elegir idioma',
@@ -60,6 +100,7 @@ translations.es = {
         fontUp: 'Aumentar el tamaño del texto',
         fontReset: 'Restablecer el tamaño del texto',
         cbToggle: 'Modo para daltonismo',
-        themeToggle: 'Modo oscuro'
+        themeToggle: 'Modo oscuro',
+        soundToggle: 'Sonido'
     }
 };

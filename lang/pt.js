@@ -15,11 +15,11 @@ translations.pt = {
         'Aqui o "não" está de folga 😄'
     ],
     yes: 'Sim 💕',
-    no: 'Não 🙈',
+    no: 'Não',
     open: 'Abrir a carta',
     quiz: [
         ['Como você toma seu café?', 'Com você', 'Com você, mas gelado', 'O café sou eu'],
-        ['Quem rouba o cobertor?', 'Eu', 'Eu também', 'O cachorro, por ordem minha'],
+        ['Quem rouba o cobertor?', 'Eu', 'Eu também'],
         ['Qual é o encontro ideal?', 'Pizza', 'Pizza, mas chique', 'Ver você escolher um filme por 2 horas'],
         ['Quantos beijos são demais?', 'Erro: número não encontrado', '7.000', 'Nenhum']
     ],
@@ -52,6 +52,46 @@ translations.pt = {
     reset: 'Redefinir',
     dark: 'Escuro',
     light: 'Claro',
+    pets: {
+        dog: 'Cachorro',
+        cat: 'Gato',
+        bunny: 'Coelho',
+        fox: 'Raposa',
+        bear: 'Urso',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'O cachorro, por ordem minha',
+        cat: 'O gato, por ordem minha',
+        bunny: 'O coelho, por ordem minha',
+        fox: 'A raposa, por ordem minha',
+        bear: 'O urso, por ordem minha',
+        panda: 'O panda, por ordem minha'
+    },
+    noLines: [
+        'Iiih!',
+        'Hoje não!',
+        'Devagar demais!',
+        'Não, não e não',
+        'Me pega!',
+        'Socorro!'
+    ],
+    forName: 'Para {name}',
+    fromName: 'Com amor, {name}',
+    stamp: 'Oficialmente namorados',
+    savePicture: 'Salvar imagem',
+    startAgain: 'Começar de novo',
+    config: {
+        title: 'Deixe com a sua cara',
+        to: 'Para quem é?',
+        from: 'De quem é?',
+        pet: 'Escolha um bichinho',
+        language: 'Idioma',
+        copy: 'Copiar link',
+        copied: 'Copiado!',
+        open: 'Experimentar'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Escolher idioma',
@@ -60,6 +100,7 @@ translations.pt = {
         fontUp: 'Aumentar o tamanho do texto',
         fontReset: 'Redefinir o tamanho do texto',
         cbToggle: 'Modo para daltonismo',
-        themeToggle: 'Modo escuro'
+        themeToggle: 'Modo escuro',
+        soundToggle: 'Som'
     }
 };

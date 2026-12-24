@@ -15,11 +15,11 @@ translations.fr = {
         'Ici, "non" est en vacances 😄'
     ],
     yes: 'Oui 💕',
-    no: 'Non 🙈',
+    no: 'Non',
     open: 'Ouvrir la lettre',
     quiz: [
         ['Tu prends ton café comment ?', 'Avec toi', 'Avec toi, mais glacé', 'Le café, c\'est moi'],
-        ['Qui vole la couverture ?', 'Moi', 'Encore moi', 'Le chien, sur mes ordres'],
+        ['Qui vole la couverture ?', 'Moi', 'Encore moi'],
         ['C\'est quoi, le rendez-vous idéal ?', 'Une pizza', 'Une pizza, mais chic', 'Te regarder choisir un film pendant 2 heures'],
         ['À partir de combien de bisous, c\'est trop ?', 'Erreur : nombre introuvable', '7 000', 'Aucun']
     ],
@@ -52,6 +52,46 @@ translations.fr = {
     reset: 'Réinitialiser',
     dark: 'Sombre',
     light: 'Clair',
+    pets: {
+        dog: 'Chien',
+        cat: 'Chat',
+        bunny: 'Lapin',
+        fox: 'Renard',
+        bear: 'Ours',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'Le chien, sur mes ordres',
+        cat: 'Le chat, sur mes ordres',
+        bunny: 'Le lapin, sur mes ordres',
+        fox: 'Le renard, sur mes ordres',
+        bear: 'L\'ours, sur mes ordres',
+        panda: 'Le panda, sur mes ordres'
+    },
+    noLines: [
+        'Hiii !',
+        'Pas aujourd\'hui !',
+        'Trop lent !',
+        'Non non non',
+        'Attrape-moi !',
+        'Au secours !'
+    ],
+    forName: 'Pour {name}',
+    fromName: 'Avec amour, {name}',
+    stamp: 'Officiellement Valentins',
+    savePicture: 'Enregistrer l\'image',
+    startAgain: 'Recommencer',
+    config: {
+        title: 'Une touche personnelle',
+        to: 'C\'est pour qui ?',
+        from: 'C\'est de la part de qui ?',
+        pet: 'Choisis un animal',
+        language: 'Langue',
+        copy: 'Copier le lien',
+        copied: 'Copié !',
+        open: 'Essayer'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Choisir la langue',
@@ -60,6 +100,7 @@ translations.fr = {
         fontUp: 'Augmenter la taille du texte',
         fontReset: 'Réinitialiser la taille du texte',
         cbToggle: 'Mode daltonien',
-        themeToggle: 'Mode sombre'
+        themeToggle: 'Mode sombre',
+        soundToggle: 'Son'
     }
 };

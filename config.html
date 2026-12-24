@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>💌</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="config">
+    <form id="configForm" class="config-card">
+        <h1 data-text="title"></h1>
+        <label class="field"><span data-text="to"></span><input name="to" maxlength="30" autocomplete="off"></label>
+        <label class="field"><span data-text="from"></span><input name="from" maxlength="30" autocomplete="off"></label>
+        <fieldset class="field">
+            <legend data-text="pet"></legend>
+            <div id="petChoices" class="pet-choices"></div>
+        </fieldset>
+        <label class="field"><span data-text="language"></span><select name="lang"></select></label>
+        <input id="linkText" class="link-text" readonly aria-labelledby="copyBtn">
+        <div class="config-actions">
+            <button id="copyBtn" class="action primary" type="button" aria-live="polite" data-text="copy"></button>
+            <a id="tryLink" class="action" target="_blank" rel="noopener" data-text="open"></a>
+        </div>
+    </form>
+
+    <script src="lang/el.js"></script>
+    <script src="lang/en.js"></script>
+    <script src="lang/fr.js"></script>
+    <script src="lang/de.js"></script>
+    <script src="lang/es.js"></script>
+    <script src="lang/pt.js"></script>
+    <script src="lang/it.js"></script>
+    <script src="lang/bg.js"></script>
+    <script src="lang/ro.js"></script>
+    <script src="lang/pl.js"></script>
+    <script src="lang/zh.js"></script>
+    <script src="lang/ko.js"></script>
+    <script src="lang/ja.js"></script>
+    <script src="params.js"></script>
+    <script src="mascot.js"></script>
+    <script src="config.js"></script>
+</body>
+</html>

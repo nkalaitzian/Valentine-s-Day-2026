@@ -15,11 +15,11 @@ translations.de = {
         '"Nein" hat heute frei 😄'
     ],
     yes: 'Ja 💕',
-    no: 'Nein 🙈',
+    no: 'Nein',
     open: 'Den Brief öffnen',
     quiz: [
         ['Wie trinkst du deinen Kaffee?', 'Mit dir', 'Mit dir, aber eiskalt', 'Ich bin der Kaffee'],
-        ['Wer klaut die Decke?', 'Ich', 'Auch ich', 'Der Hund, auf meinen Befehl'],
+        ['Wer klaut die Decke?', 'Ich', 'Auch ich'],
         ['Was ist das perfekte Date?', 'Pizza', 'Pizza, aber schick', 'Dir 2 Stunden beim Filmaussuchen zusehen'],
         ['Wie viele Küsse sind zu viele?', 'Fehler: Zahl nicht gefunden', '7.000', 'Keine']
     ],
@@ -52,6 +52,46 @@ translations.de = {
     reset: 'Zurücksetzen',
     dark: 'Dunkel',
     light: 'Hell',
+    pets: {
+        dog: 'Hund',
+        cat: 'Katze',
+        bunny: 'Hase',
+        fox: 'Fuchs',
+        bear: 'Bär',
+        panda: 'Panda'
+    },
+    // Question 2's last answer, depending on the chosen pet
+    thief: {
+        dog: 'Der Hund, auf meinen Befehl',
+        cat: 'Die Katze, auf meinen Befehl',
+        bunny: 'Der Hase, auf meinen Befehl',
+        fox: 'Der Fuchs, auf meinen Befehl',
+        bear: 'Der Bär, auf meinen Befehl',
+        panda: 'Der Panda, auf meinen Befehl'
+    },
+    noLines: [
+        'Iiih!',
+        'Heute nicht!',
+        'Zu langsam!',
+        'Nein, nein, nein',
+        'Fang mich!',
+        'Hilfe!'
+    ],
+    forName: 'Für {name}',
+    fromName: 'In Liebe, {name}',
+    stamp: 'Offiziell ein Valentinspaar',
+    savePicture: 'Bild speichern',
+    startAgain: 'Noch einmal',
+    config: {
+        title: 'Mach es persönlich',
+        to: 'Für wen ist es?',
+        from: 'Von wem ist es?',
+        pet: 'Wähle ein Tier',
+        language: 'Sprache',
+        copy: 'Link kopieren',
+        copied: 'Kopiert!',
+        open: 'Ausprobieren'
+    },
     // Read aloud by screen readers
     labels: {
         langSelect: 'Sprache wählen',
@@ -60,6 +100,7 @@ translations.de = {
         fontUp: 'Schrift vergrößern',
         fontReset: 'Schriftgröße zurücksetzen',
         cbToggle: 'Farbenblind-Modus',
-        themeToggle: 'Dunkler Modus'
+        themeToggle: 'Dunkler Modus',
+        soundToggle: 'Ton'
     }
 };
